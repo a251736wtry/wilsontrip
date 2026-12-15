@@ -1,0 +1,674 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>北海道 吃什麼、去哪裡</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#eef4f6,#081821);
+--card:light-dark(#ffffff,#10283a);
+--card2:light-dark(#f5f9fa,#0d2232);
+--ink:light-dark(#0e2430,#e9f1f4);
+--soft:light-dark(#4d6470,#a3b8c2);
+--line:light-dark(#d7e2e6,#21405a);
+--lake:light-dark(#0f5a72,#6cc3de);
+--deep:#0d3f52;
+--crab:light-dark(#d9452b,#ff7f62);
+--tint:light-dark(#e2f0f4,#15364a);
+--sug:light-dark(#fff1eb,#33211f);
+--ok:light-dark(#1d8a5a,#5bd49a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:70px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;overflow-x:clip}
+a{color:var(--lake)}
+svg{max-width:100%}
+h1{font-size:clamp(34px,6vw,54px);line-height:1.05;font-weight:900;margin:0 0 10px}
+h2{font-size:clamp(24px,3.4vw,34px);line-height:1.15;font-weight:900;margin:0 0 6px}
+h3{font-size:19px;line-height:1.3;margin:0 0 4px}
+p{margin:0 0 10px}
+.wrap{max-width:1080px;margin:0 auto;padding:0 max(4vw,16px)}
+.lead{color:var(--soft);margin-bottom:20px;max-width:62ch}
+button{font:inherit}
+:focus-visible{outline:3px solid var(--crab);outline-offset:2px}
+
+/* tab bar */
+.tabs{position:sticky;top:0;z-index:9;background:var(--deep);padding:8px 0}
+.tabs .scroll{display:flex;gap:6px;max-width:1080px;margin:0 auto;padding:0 max(4vw,16px);overflow-x:auto;scrollbar-width:none}
+.tabs a{flex:none;color:#fff;text-decoration:none;padding:9px 15px;border-radius:999px;font-size:15px;font-weight:500;min-height:42px;display:flex;align-items:center;opacity:.8}
+.tabs a[aria-current=page]{background:#fff;color:var(--deep);opacity:1;font-weight:700}
+.view{display:none;padding:26px 0 60px}
+.view.on{display:block}
+@media(prefers-reduced-motion:no-preference){.view.on{animation:fade .25s ease}}
+@keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+
+/* hero */
+.hero{background:var(--deep);color:#fff;margin-top:-26px;padding-top:24px}
+.hgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(16px,3vw,36px);align-items:end}
+.kick{opacity:.85;margin-bottom:6px}
+.dates{font-size:clamp(19px,2.4vw,24px);font-weight:700;margin-bottom:12px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:18px}
+.chip{display:inline-flex;align-items:center;gap:6px;border:1px solid rgba(255,255,255,.35);border-radius:999px;padding:5px 12px;font-size:14px;color:#fff;text-decoration:none}
+.art{display:block;width:100%;height:auto;border-radius:18px 18px 0 0}
+.htxt{padding-bottom:26px}
+@media(max-width:760px){.hgrid{grid-template-columns:minmax(0,1fr)}}
+.count{display:flex;align-items:center;gap:14px;background:linear-gradient(135deg,#145f78,#0d3f52);color:#fff;border-radius:18px;padding:16px 20px;margin:20px 0}
+.count b{font-size:48px;line-height:1;font-weight:900}
+.count small{display:block;opacity:.8;font-size:14px}
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-bottom:22px}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px;text-align:center;text-decoration:none;color:var(--ink)}
+.stat b{display:block;font-size:30px;line-height:1.1;font-weight:900;color:var(--lake)}
+.stat span{font-size:14px;color:var(--soft)}
+@media(max-width:560px){.stats{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.next{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px 20px;margin-bottom:22px}
+.next h3{margin-bottom:10px}
+.nl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 12px;font-size:15px}
+.nl b{font-variant-numeric:tabular-nums}
+
+/* day picker + timeline */
+.dpick{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-bottom:18px}
+.dpick button{border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:14px;padding:8px 6px;min-height:52px;cursor:pointer;line-height:1.25}
+.dpick button b{display:block;font-size:16px}
+.dpick button span{font-size:13px;color:var(--soft)}
+.dpick button[aria-pressed=true]{background:var(--lake);border-color:var(--lake);color:#fff}
+.dpick button[aria-pressed=true] span{color:#fff;opacity:.85}
+.dhead{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 14px;margin-bottom:6px}
+.dhead h2{margin:0}
+.dhead .note{color:var(--soft)}
+.dtip{background:var(--tint);border-radius:12px;padding:10px 14px;font-size:15px;margin:10px 0 16px}
+.tl{list-style:none;margin:0;padding:0;position:relative}
+.tl li{display:grid;grid-template-columns:74px 22px minmax(0,1fr);gap:0 8px;padding-bottom:16px;position:relative}
+.tl li::before{content:"";position:absolute;left:84px;top:18px;bottom:-2px;width:2px;background:var(--line)}
+.tl li:last-child::before{display:none}
+.tl time{font-weight:700;font-size:14px;color:var(--soft);text-align:right;padding-top:2px;font-variant-numeric:tabular-nums}
+.dot{width:14px;height:14px;border-radius:50%;margin:5px 0 0 3px;background:var(--card);border:3px solid var(--crab);position:relative;z-index:1}
+.bk .dot{border-color:var(--lake);background:var(--lake)}
+.tl .tt{font-weight:700}
+.tl .sub{font-size:14px;color:var(--soft)}
+.tag{display:inline-block;font-size:12px;font-weight:700;border-radius:6px;padding:1px 7px;margin-left:6px;vertical-align:2px}
+.tag.b{background:var(--lake);color:#fff}
+.tag.s{background:var(--sug);color:var(--crab)}
+.tag.c{background:var(--crab);color:#fff}
+li.ch .dot{background:var(--crab)}
+.acts{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+.pill{display:inline-flex;align-items:center;gap:4px;font-size:13px;font-weight:700;border-radius:999px;padding:5px 11px;min-height:32px;text-decoration:none;background:var(--tint);color:var(--lake);border:0;cursor:pointer}
+.legend{display:flex;gap:14px;font-size:14px;color:var(--soft);margin-bottom:16px;flex-wrap:wrap}
+.legend span{display:inline-flex;align-items:center;gap:6px}
+.legend i{width:12px;height:12px;border-radius:50%;display:inline-block}
+
+/* booking cards */
+.bgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:16px}
+.bc{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:20px;display:flex;flex-direction:column}
+.type{font-size:14px;color:var(--soft);font-weight:500}
+.bc h3{font-size:21px;margin:2px 0 10px}
+.ref{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}
+.code{display:inline-flex;align-items:center;gap:6px;background:var(--tint);border-radius:10px;padding:6px 6px 6px 10px;font-size:14px}
+.code b{font-size:16px;font-variant-numeric:tabular-nums}
+.cp{border:0;background:var(--lake);color:#fff;border-radius:8px;font-size:13px;padding:6px 10px;min-height:32px;cursor:pointer}
+.seg{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center;gap:10px;padding:12px 0;border-top:1px solid var(--line)}
+.seg .pt b{display:block;font-size:26px;line-height:1.1;font-weight:900}
+.seg .pt span{font-size:14px;color:var(--soft)}
+.seg .pt:last-child{text-align:right}
+.seg .mid{text-align:center;font-size:13px;color:var(--soft)}
+.seg .mid i{display:block;width:64px;height:2px;background:var(--lake);margin:4px auto;position:relative}
+.seg .mid i::after{content:"";position:absolute;right:-2px;top:-4px;border-left:8px solid var(--lake);border-top:5px solid transparent;border-bottom:5px solid transparent}
+dl{display:grid;grid-template-columns:6.5em minmax(0,1fr);gap:6px 10px;margin:0 0 12px;font-size:15px}
+dt{color:var(--soft)}
+dd{margin:0}
+.btns{display:flex;flex-wrap:wrap;gap:8px;margin-top:auto;padding-top:8px}
+.btn{display:inline-flex;align-items:center;min-height:44px;padding:8px 16px;border-radius:12px;background:var(--lake);color:#fff;text-decoration:none;font-weight:700;font-size:15px}
+.btn.o{background:transparent;color:var(--lake);border:2px solid var(--lake)}
+.hint{font-size:14px;color:var(--soft);margin:8px 0 0}
+.warn{background:var(--sug);border-radius:12px;padding:10px 12px;font-size:14px;margin-bottom:12px}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,190px),1fr));gap:10px;margin-top:16px}
+.step{border-top:4px solid var(--lake);background:var(--card);border-radius:0 0 14px 14px;padding:12px 14px}
+.step b{display:block;font-size:22px}
+.step span{font-size:14px;color:var(--soft)}
+.subh{margin-top:36px}
+
+/* places */
+.seg2{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:16px}
+.seg2 button{border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;padding:8px 16px;min-height:44px;cursor:pointer;font-weight:500}
+.seg2 button[aria-pressed=true]{background:var(--crab);border-color:var(--crab);color:#fff}
+.groups{display:grid;gap:24px}
+.gh{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;margin-bottom:10px}
+.gh h3{font-size:21px}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,250px),1fr));gap:12px}
+.pl{display:flex;flex-direction:column;border:1px solid var(--line);border-radius:14px;padding:14px 16px;background:var(--card)}
+.pl b{font-size:17px}
+.pl .jp{font-size:14px;color:var(--soft)}
+.pl p{font-size:15px;margin:6px 0 10px}
+.pl .acts{margin-top:auto}
+.crab h3{color:var(--crab)}
+.fbar{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px}
+.fbar button{border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;padding:6px 13px;min-height:40px;cursor:pointer;font-size:14px}
+.fbar button[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:var(--bg)}
+.key{display:flex;gap:16px;flex-wrap:wrap;font-size:14px;color:var(--soft);margin:4px 0 18px}
+.key span{display:inline-flex;align-items:center;gap:6px}
+.key i{width:14px;height:14px;border-radius:4px;display:inline-block}
+.pl{position:relative;cursor:pointer;text-align:left;font:inherit;color:inherit;border-left:6px solid var(--line)}
+.pl.on{border-left-color:var(--lake);background:var(--tint)}
+.pl.pick{border-left-color:var(--crab)}
+.pl.opt{border-left:6px dashed var(--lake)}
+.pl:hover{border-color:var(--lake)}
+.badge{display:inline-block;font-size:12px;font-weight:700;border-radius:6px;padding:2px 8px;margin-bottom:6px;align-self:flex-start}
+.badge.on{background:var(--lake);color:#fff}
+.badge.pick{background:var(--sug);color:var(--crab)}
+.badge.opt{background:#fff;color:var(--lake);border:1px solid var(--lake)}
+.pl .meta{font-size:14px;color:var(--soft);margin:4px 0 0}
+.pl .more{margin-top:auto;padding-top:8px;font-size:14px;font-weight:700;color:var(--lake)}
+.heart{position:absolute;top:10px;right:10px;border:0;background:transparent;font-size:22px;line-height:1;min-width:40px;min-height:40px;cursor:pointer;color:var(--soft)}
+.heart[aria-pressed=true]{color:var(--crab)}
+.sheet{position:fixed;inset:0;z-index:20;background:rgba(5,20,30,.55);display:none;align-items:flex-end;justify-content:center}
+.sheet.open{display:flex}
+.sbox{background:var(--card);color:var(--ink);width:min(680px,100%);max-height:88vh;overflow:auto;border-radius:22px 22px 0 0;padding:22px max(4vw,18px) 28px}
+@media(min-width:760px){.sheet{align-items:center}.sbox{border-radius:22px}}
+.sbox h2{margin:6px 0 2px}
+.sbox .jp{color:var(--soft);margin-bottom:12px}
+.sbox .close{float:right;border:0;background:var(--tint);color:var(--ink);border-radius:999px;min-width:44px;min-height:44px;font-size:20px;cursor:pointer}
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,140px),1fr));gap:8px;margin:12px 0}
+.facts div{background:var(--tint);border-radius:12px;padding:10px 12px}
+.facts small{display:block;color:var(--soft);font-size:13px}
+.facts b{font-size:16px}
+.sbox ul{padding-left:1.2em;margin:6px 0 12px}
+.sbox li{margin-bottom:4px}
+.src{font-size:13px;color:var(--soft);margin-top:10px}
+
+/* checklists */
+.prog{background:linear-gradient(135deg,#145f78,#0d3f52);color:#fff;border-radius:18px;padding:18px 20px;margin-bottom:16px}
+.prog p{opacity:.85;font-size:15px}
+.prog .n{font-size:40px;font-weight:900;line-height:1}
+.prog .n small{font-size:16px;font-weight:500;opacity:.85}
+.bar{height:8px;border-radius:99px;background:rgba(255,255,255,.2);margin:10px 0 12px;overflow:hidden}
+.bar i{display:block;height:100%;background:#9fe3c4;border-radius:99px;transition:width .3s}
+.prog button{background:rgba(255,255,255,.14);color:#fff;border:1px solid rgba(255,255,255,.35);border-radius:999px;padding:6px 14px;min-height:40px;cursor:pointer;margin-right:6px}
+.cl{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:6px 18px 10px;margin-bottom:14px}
+.clh{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px 0 6px}
+.clh h3{margin:0}
+.clh span{font-size:13px;font-weight:700;background:var(--tint);color:var(--lake);border-radius:999px;padding:2px 10px}
+.cl label{display:flex;gap:12px;align-items:flex-start;padding:10px 0;border-top:1px solid var(--line);cursor:pointer;min-height:44px}
+.cl input{width:22px;height:22px;flex:none;margin:1px 0 0;accent-color:var(--ok)}
+.cl label small{display:block;color:var(--soft);font-size:13px}
+.cl input:checked+span{color:var(--soft);text-decoration:line-through}
+
+/* info */
+.sos{background:var(--crab);color:#fff;border-radius:18px;padding:18px 20px;margin-bottom:16px}
+.sosg{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:10px}
+.sosg div{background:rgba(255,255,255,.16);border-radius:14px;padding:12px;text-align:center}
+.sosg b{display:block;font-size:36px;line-height:1.1;font-weight:900}
+.temps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:12px 0 18px}
+.temps div{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px}
+.temps b{display:block;font-size:clamp(26px,4.5vw,38px);line-height:1;font-weight:900;color:var(--lake)}
+.temps span{font-size:14px;color:var(--soft)}
+@media(max-width:500px){.temps{grid-template-columns:minmax(0,1fr)}}
+.tips{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:12px}
+.tip{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px;font-size:15px}
+.tip h3{font-size:17px}
+.open{border:2px solid var(--crab);border-radius:18px;padding:16px 20px;background:var(--card);margin-top:18px}
+.open ul{margin:6px 0 0;padding-left:1.2em}
+.open li{margin-bottom:6px}
+footer{color:var(--soft);font-size:14px;margin-top:24px}
+
+.media{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr));gap:8px;margin:8px 0 14px}
+.media a{display:flex;flex-direction:column;gap:2px;padding:12px 14px;border-radius:14px;background:var(--tint);border:1px solid var(--line);color:var(--ink);text-decoration:none;min-height:44px;transition:transform .2s,box-shadow .2s}
+.media a:hover{transform:translateY(-2px);box-shadow:0 8px 20px rgba(10,40,55,.12)}
+.media small{color:var(--soft);font-size:13px}.media b{color:var(--lake);font-size:16px}.media span{font-size:13px;color:var(--soft);overflow-wrap:anywhere}
+.ph{margin:-4px 0 14px;border-radius:16px;overflow:hidden;background:var(--tint)}
+.ph img{display:block;width:100%;height:auto;max-height:340px;object-fit:cover}
+.ph figcaption{padding:8px 12px 10px;font-size:14px;color:var(--ink)}
+.ph figcaption span{display:block;font-size:12px;color:var(--soft);margin-top:2px}
+.ph figcaption a{color:var(--soft)}
+.ph.demo img{filter:saturate(.85)}
+.heart{z-index:2}
+.pl:has(.pth) .heart{background:rgba(255,255,255,.88);border-radius:50%;top:8px;right:8px}
+.pth{position:relative;display:block;margin:-14px -16px 10px;height:130px;border-radius:14px 14px 0 0;overflow:hidden;background:var(--tint)}
+.pth img{width:100%;height:100%;object-fit:cover;display:block}
+.pth i{position:absolute;left:8px;bottom:8px;font-style:normal;font-size:12px;padding:2px 8px;border-radius:999px;background:rgba(0,0,0,.55);color:#fff}
+/* v7 winter polish */
+.tabs{background:color-mix(in srgb,var(--deep) 82%,transparent);-webkit-backdrop-filter:blur(12px) saturate(1.4);backdrop-filter:blur(12px) saturate(1.4);box-shadow:0 6px 20px rgba(4,30,42,.18)}
+.tabs a{transition:background .25s,color .25s,opacity .25s,transform .2s}
+.tabs a:hover{opacity:1}
+.hero{position:relative;overflow:hidden;background:radial-gradient(120% 80% at 85% -10%,rgba(124,214,201,.35),transparent 60%),radial-gradient(90% 70% at 0% 0%,rgba(132,160,232,.30),transparent 55%),linear-gradient(165deg,#0a2f40 0%,#0d3f52 45%,#145f78 100%)}
+.hero .wrap{position:relative;z-index:1}
+.hero h1{background:linear-gradient(90deg,#fff 0%,#d8f3ff 40%,#ffe4d6 70%,#fff 100%);background-size:200% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;text-shadow:none}
+.hero .art{box-shadow:0 -10px 40px rgba(0,0,0,.25)}
+.chip{background:rgba(255,255,255,.08);transition:background .2s,transform .2s}
+.chip:hover{background:rgba(255,255,255,.2);transform:translateY(-1px)}
+.snow{position:absolute;inset:0;pointer-events:none;z-index:2;
+background-image:radial-gradient(2.5px 2.5px at 20px 30px,#fff,transparent),radial-gradient(2px 2px at 90px 120px,rgba(255,255,255,.9),transparent),radial-gradient(3px 3px at 160px 60px,rgba(255,255,255,.8),transparent),radial-gradient(1.6px 1.6px at 230px 170px,#fff,transparent),radial-gradient(2.2px 2.2px at 60px 200px,rgba(255,255,255,.85),transparent),
+radial-gradient(1.8px 1.8px at 40px 80px,rgba(255,255,255,.7),transparent),radial-gradient(2.6px 2.6px at 130px 10px,rgba(255,255,255,.75),transparent),radial-gradient(1.4px 1.4px at 200px 110px,rgba(255,255,255,.7),transparent);
+background-size:250px 250px,250px 250px,250px 250px,250px 250px,250px 250px,180px 180px,180px 180px,180px 180px;opacity:.75}
+.count{box-shadow:0 10px 30px rgba(13,63,82,.25);position:relative;overflow:hidden}
+.count::after{content:"";position:absolute;inset:-50% auto -50% -40%;width:40%;background:linear-gradient(90deg,transparent,rgba(255,255,255,.18),transparent);transform:skewX(-20deg)}
+.pl{box-shadow:0 1px 2px rgba(10,40,55,.06),0 4px 14px rgba(10,40,55,.06);transition:transform .2s ease,box-shadow .2s ease,border-color .2s}
+.sbox{box-shadow:0 -20px 60px rgba(0,0,0,.3)}
+.facts div{border:1px solid var(--line)}
+@media(hover:hover){.pl:hover{transform:translateY(-3px);box-shadow:0 2px 4px rgba(10,40,55,.08),0 14px 30px rgba(10,40,55,.14)}}
+@media(prefers-reduced-motion:no-preference){
+.snow{animation:snowfall 14s linear infinite}
+.hero h1{animation:shine 9s ease-in-out infinite}
+.count::after{animation:sweep 5s ease-in-out infinite}
+.sheet.open{animation:dim .25s ease}
+.sheet.open .sbox{animation:rise .32s cubic-bezier(.2,.8,.2,1)}
+.view.on .tl li,.view.on .pl{animation:pop .45s cubic-bezier(.2,.8,.2,1) both}
+.view.on .tl li:nth-child(2),.view.on .pl:nth-child(2){animation-delay:.04s}
+.view.on .tl li:nth-child(3),.view.on .pl:nth-child(3){animation-delay:.08s}
+.view.on .tl li:nth-child(4),.view.on .pl:nth-child(4){animation-delay:.12s}
+.view.on .tl li:nth-child(5),.view.on .pl:nth-child(5){animation-delay:.16s}
+.view.on .tl li:nth-child(6),.view.on .pl:nth-child(6){animation-delay:.2s}
+.view.on .tl li:nth-child(n+7),.view.on .pl:nth-child(n+7){animation-delay:.24s}
+}
+@keyframes snowfall{from{background-position:0 0,0 0,0 0,0 0,0 0,0 0,0 0,0 0}to{background-position:30px 250px,-20px 250px,15px 250px,-25px 250px,20px 250px,-15px 180px,10px 180px,-10px 180px}}
+@keyframes shine{0%,100%{background-position:0% 0}50%{background-position:100% 0}}
+@keyframes sweep{0%,60%{left:-40%}100%{left:130%}}
+@keyframes dim{from{background:rgba(5,20,30,0)}}
+@keyframes rise{from{transform:translateY(40px);opacity:0}to{transform:none;opacity:1}}
+@keyframes pop{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+
+.pkc{display:grid;gap:2px;margin-bottom:6px}
+.pkrow{align-items:center;margin-bottom:4px}
+.pkl{font-size:13px;font-weight:700;color:var(--soft);min-width:2.6em}
+.fbar button small{margin-left:5px;font-size:12px;opacity:.7}
+.fbar button.zero{opacity:.45}
+.srch input{width:100%;max-width:420px;font:inherit;font-size:16px;padding:10px 14px;border:1px solid var(--line);border-radius:12px;background:var(--card);color:var(--ink);min-height:44px;margin:4px 0 10px}
+.pkn{font-size:14px;color:var(--soft);margin:0 0 12px}
+.pc .tags{display:flex;gap:6px;margin:6px 0 2px;flex-wrap:wrap}
+.pc .tags span{font-size:12px;border:1px solid var(--line);border-radius:999px;padding:1px 8px;color:var(--soft)}
+.pinfo{display:grid;grid-template-columns:2.6em 1fr;gap:3px 8px;margin:8px 0 4px;font-size:14px;line-height:1.45}
+.pinfo dt{color:var(--soft);font-weight:700}
+.pinfo dd{margin:0}
+.pinfo dd.unk{color:var(--soft);font-style:italic}
+.warn{display:block;font-size:14px;font-weight:700;color:var(--crab);margin:4px 0}
+.chosen{display:block;font-size:13px;font-weight:700;color:var(--ok);margin-top:4px}
+.pth:not(.ph0) i,.pth:not(.ph0) small{display:none}
+.gal{display:flex;gap:8px;overflow-x:auto;scroll-snap-type:x mandatory;margin:0 0 6px;padding-bottom:4px}
+.gi{flex:0 0 82%;max-width:440px;scroll-snap-align:start;margin:0}
+.gi a{display:block;position:relative;text-decoration:none}
+.gi img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:14px;display:block;background:var(--tint)}
+.gi figcaption{font-size:12px;color:var(--soft);margin-top:4px;overflow-wrap:anywhere}
+.gi .nfm{display:none}
+.gi.nf a{display:flex;aspect-ratio:4/3;align-items:center;justify-content:center;background:var(--tint);border-radius:14px;color:var(--soft);font-size:13px}
+.gi.nf .nfm{display:block}
+.gi.yt a:not(.x)::after{content:'▶';position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:52px;height:52px;border-radius:50%;background:rgba(0,0,0,.6);color:#fff;display:flex;align-items:center;justify-content:center;font-size:20px}
+.gi.yt.nf a::after{display:none}
+.pn{display:block;font-size:12px;color:var(--lake);margin-top:4px;font-weight:600}.pn.no{color:var(--soft);font-weight:400}.pnote{font-size:13px;color:var(--soft);margin:4px 0 6px}.media.posts b{font-size:14px;line-height:1.35}
+.srcs{display:block;font-size:12px;color:var(--soft);margin-top:4px}
+.pth.ph0{display:flex;align-items:center;justify-content:center;background:linear-gradient(135deg,var(--tint),var(--card2))}
+.pth.ph0{flex-direction:column;gap:4px}.pth.ph0 small{font-size:12px;color:var(--soft);padding:0 12px;text-align:center}
+.pth.ph0 i{font-style:normal;font-weight:700;color:var(--lake);font-size:15px;position:static;background:none;padding:0}
+.facts.info b{font-size:15px}
+.dec .decn{font-size:14px;color:var(--soft);margin:2px 0 10px}
+.drow{padding:10px 0;border-top:1px solid var(--line)}
+.dh{display:flex;justify-content:space-between;gap:10px;align-items:baseline;margin-bottom:6px}
+.dh a{font-size:14px;color:var(--lake)}
+.dopts{display:flex;gap:6px;flex-wrap:wrap}
+.dopts button{border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;padding:6px 14px;min-height:40px;cursor:pointer;font:inherit;font-size:14px}
+.dopts button[aria-pressed=true]{background:var(--lake);border-color:var(--lake);color:#fff;font-weight:700}
+.dopts button[aria-pressed=true]::before{content:"✓ "}
+.dopts .dinfo{border-style:dashed;color:var(--lake)}
+</style>
+<style>
+.yt{margin:0 0 12px}.yt iframe{width:100%;aspect-ratio:16/9;border:0;border-radius:14px;display:block;background:#000}.yt small{display:block;font-size:12px;color:var(--soft);margin-top:4px}
+.ptop{padding:28px 0 6px}.ptop h1{margin:0;font-size:clamp(26px,5vw,38px)}.ptop p{color:var(--soft);margin:6px 0 0}
+.pfoot{color:var(--soft);font-size:12px;padding:24px 0 40px}
+</style>
+</head>
+<body>
+<main>
+<div class="wrap ptop"><h1>北海道 吃什麼、去哪裡</h1><p>札幌、小樽、登別、洞爺湖的美食和景點，一起挑。</p></div>
+<div class="wrap"><div class="open dec" id="dec"></div></div>
+<section class="view on" id="v-eat">
+
+<div class="wrap">
+<h2>吃什麼、去哪裡</h2>
+<p class="lead">先選地區和類型，卡片上直接看價錢、營業時間和公休；不知道價錢的一律排在最後。點卡片看介紹、照片、影片和連結。按愛心標「我們想去」，會記在這台裝置上。</p>
+<div class="pkc" id="pkc"></div>
+<div class="srch"><input id="pkq" type="search" placeholder="搜尋店名或地點，例如 すすきの、壽司" aria-label="搜尋店名或地點" autocomplete="off"></div>
+<div class="key"><span><i style="background:var(--lake)"></i>已排進行程</span><span><i style="border:2px dashed var(--lake)"></i>行程裡的候選，三人選</span><span><i style="background:var(--crab)"></i>待選，你們自己挑</span><span style="color:var(--crab)">⚠ 公休撞到我們的日子</span></div>
+<p class="pkn" id="pkn" aria-live="polite"></p>
+<div class="groups" id="places"></div>
+</div>
+
+</section>
+<div class="wrap pfoot">照片來自各店家官網、Tabelog、ぐるなび、北海道官方觀光網站、維基共享資源和 YouTube，點照片可看原頁。價格、營業時間可能變動，出發前再確認。</div>
+</main>
+<div class="sheet" id="sheet" role="dialog" aria-modal="true" aria-labelledby="sh-t"><div class="sbox" id="sbox"></div></div>
+<script>
+{
+const $=id=>document.getElementById(id);
+const map=q=>'https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(q);
+const TB={'f-kanigen':'A0101/A010104/1085010','f-ebikani':'A0101/A010103/1001629','f-den':'A0101/A010103/1075653','f-nanda':'A0101/A010103/1005731','f-kagayoi':'A0101/A010102/1076741','g-daruma':'A0101/A010103/1000007','g-shirokuma':'A0101/A010103/1000800','g-hige':'A0101/A010103/1004766','g-yamagoya':'A0101/A010103/1000600','g-yuhi':'A0101/A010102/1061903','g-tettetsu':'A0101/A010103/1002295','g-matsuo':'A0101/A010101/1025845','n-tsukemen1':'A0101/A010103/1074942','n-araton':'A0101/A010105/1004170','n-sumire':'A0101/A010103/1009050','n-saimi':'A0101/A010303/1000018','n-ichigen':'A0101/A010103/1025072','n-keyaki':'A0101/A010103/1000150','n-darumaken':'A0101/A010103/1000510','n-daiou':'A0108/A010803/1006770','s-zenan':'A0106/A010601/1000925','s-sankaku':'A0106/A010601/1027887','s-naruto':'A0106/A010601/1000906','f-crabhouse':'','s-treasure':'A0101/A010102/1064448','s-suage':'A0101/A010103/1055584','s-hanamaru':'A0101/A010101/1001102','s-masa':'A0106/A010601/1000209','s-takeda':'A0106/A010601/1006902','s-prativo':'A0106/A010603/1033771'};
+delete TB['f-crabhouse'];
+const PH={"p-odori":["p-odori",1],"p-tv":["p-tv",1],"p-tanuki":["p-tanuki",1],"p-moiwa":["p-moiwa",1],"p-jingu":["p-jingu",1],"p-shiroi":["p-shiroi",1],"p-teine":["p-teine",1],"p-jozan":["p-jozan",1],"p-nobori":["p-nobori",1],"p-showa":["p-showa",1],"p-toya":["p-toya",1],"p-canal":["p-canal",1],"p-sakai":["p-sakai",1],"n-ichigen":["n-ichigen",1],"n-keyaki":["n-keyaki",1],"n-sumire":["n-sumire",1],"s-sankaku":["s-sankaku",1],"g-sapporobeer":["g-sapporobeer",1]};
+const CR={"p-odori":["Nkns","CC BY-SA 3.0","https://commons.wikimedia.org/wiki/File:Hokkaido_Sapporo_Odori_Park.jpg",960,720],"p-tv":["Ermell","CC BY-SA 4.0","https://commons.wikimedia.org/wiki/File:Sapporo_TV_tower-20091013-RM-162316.jpg",511,960],"p-tanuki":["MIKI Yoshihito","CC BY 2.0","https://commons.wikimedia.org/wiki/File:Tanukikoji_Shopping_Arcade_-_Jul_21,_2023.jpg",960,640],"p-moiwa":["掬茶","CC BY-SA 4.0","https://commons.wikimedia.org/wiki/File:City_nightscape_of_Sapporo_from_Mt._Moiwa_20260703b.jpg",960,540],"p-jingu":["Dariusz Jemielniak (\"Pundit\")","CC BY-SA 4.0","https://commons.wikimedia.org/wiki/File:Hokkaido_Shrine_Tongu_2.jpg",960,636],"p-shiroi":["掬茶","CC BY-SA 4.0","https://commons.wikimedia.org/wiki/File:Shiroi_Koibito_Park_20260703g.jpg",960,540],"p-teine":["MIKI Yoshihito","CC BY 2.0","https://commons.wikimedia.org/wiki/File:Sapporo_Teine_Ski_Resort._(31250544382).jpg",960,539],"p-jozan":["MIKI Yoshihito","CC BY 2.0","https://commons.wikimedia.org/wiki/File:Jozankei_Onsen,_Sapporo,_Hokkaido_Prefecture;_January_2018_(12).jpg",960,643],"p-nobori":["Calistemon","CC BY-SA 4.0","https://commons.wikimedia.org/wiki/File:Jigokudani_(Hell_Valley),_Noboribetsu_Onsen,_Hokkaido,_April_2023_10.jpg",960,720],"p-showa":["663highland","CC BY 2.5","https://commons.wikimedia.org/wiki/File:130922_Showa-shinzan_Sobetsu_Hokkaido_Japan01s3.jpg",960,640],"p-toya":["663highland","CC BY 2.5","https://commons.wikimedia.org/wiki/File:130922_Lake_Toya_Toyako_Hokkaido_Japan03s3.jpg",960,640],"p-canal":["t-konno","CC BY-SA 3.0","https://commons.wikimedia.org/wiki/File:%E5%B0%8F%E6%A8%BD%E9%9B%AA%E3%81%82%E3%81%8B%E3%82%8A%E3%81%AE%E8%B7%AF2013%EF%BC%88Otaru_Snow_Light_Path_2013%EF%BC%89_-_panoramio_(3).jpg",960,640],"p-sakai":["663highland","CC BY 2.5","https://commons.wikimedia.org/wiki/File:Sakaimachi_street_Otaru_Hokkaido11n.jpg",960,640],"s-sankaku":["bryan...","CC BY-SA 2.0","https://commons.wikimedia.org/wiki/File:%E4%B8%89%E8%A7%92%E5%B8%82%E5%A0%B4,_%E5%B0%8F%E6%A8%BD,_%E5%8C%97%E6%B5%B7%E9%81%93,_%E6%97%A5%E6%9C%AC,_Otaru,_Hokkaido,_Japan,_%E3%81%8A%E3%81%9F%E3%82%8B%E3%81%97,_%E3%81%BB%E3%81%A3%E3%81%8B%E3%81%84%E3%81%A9%E3%81%86,_%E3%81%AB%E3%81%A3%E3%81%BD%E3%82%93,_%E3%81%AB%E3%81%BB%E3%82%93_(47763328802).jpg",960,640],"g-sapporobeer":["MIKI Yoshihito（MrPanyGoff 修圖）","CC BY 2.0","https://commons.wikimedia.org/wiki/File:Sapporo_Beer_Museum.jpg",960,671],"n-ichigen":["y_ogagaga","CC BY 2.0","https://commons.wikimedia.org/wiki/File:%E3%81%88%E3%81%B3%E3%81%9D%E3%81%B0_%E4%B8%80%E5%B9%BB_%E3%81%88%E3%81%B3%E3%81%97%E3%81%8A_%E3%81%9D%E3%81%AE%E3%81%BE%E3%81%BE_(7312494714).jpg",960,720],"n-keyaki":["経済特区","CC BY-SA 4.0","https://commons.wikimedia.org/wiki/File:%E3%81%91%E3%82%84%E3%81%8D_%E6%9C%AD%E5%B9%8C%E5%91%B3%E5%99%8C%E3%83%A9%E3%83%BC%E3%83%A1%E3%83%B32752_01.jpg",960,726],"n-sumire":["663highland","CC BY 2.5","https://commons.wikimedia.org/wiki/File:151010_Sapporo_ramen_at_Susukino_Sapporo_Hokkaido_Japan01s.jpg",500,333]};
+const CAP={"p-odori":"從電視塔往下看大通公園","p-moiwa":"藻岩山上看札幌夜景","p-canal":"小樽運河（雪燈之路期間）","p-jingu":"北海道神宮","p-jozan":"定山溪溫泉街","p-teine":"手稻滑雪場","n-ichigen":"一幻的えびしお拉麵","n-keyaki":"けやき的味噌拉麵","n-sumire":"すみれ的味噌拉麵","s-sankaku":"三角市場裡面，滝波食堂就在這條通道","g-sapporobeer":"旁邊的札幌啤酒博物館，啤酒園在同一區","p-sakai":"堺町通的店家"};
+const LIC={"CC BY-SA 3.0":"https://creativecommons.org/licenses/by-sa/3.0/","CC BY-SA 4.0":"https://creativecommons.org/licenses/by-sa/4.0/","CC BY 2.0":"https://creativecommons.org/licenses/by/2.0/","CC BY 2.5":"https://creativecommons.org/licenses/by/2.5/","CC BY 4.0":"https://creativecommons.org/licenses/by/4.0/","CC BY-SA 2.0":"https://creativecommons.org/licenses/by-sa/2.0/","CC0":"https://creativecommons.org/publicdomain/zero/1.0/"};
+const IMGS={"f-kanigen":[["https://rimage.gnst.jp/rest/img/sk3uwauz0000/s_0n60.jpg?t=1781828316","ぐるなび店家頁","https://ha8f700.gorp.jp/",0],["https://rimage.gnst.jp/rest/img/sk3uwauz0000/s_0n5l.jpg?t=1781828316","ぐるなび店家頁","https://ha8f700.gorp.jp/",0],["https://tblg.k-img.com/restaurant/images/Rvw/377854/640x640_rect_c4553e4d7153ab1b5a9f28e8993a83a0.jpg","Tabelog 網友照片","https://tabelog.com/hokkaido/A0101/A010104/1085010/",0]],"f-ebikani":[["https://i.ytimg.com/vi/nkLl2AJymAY/hqdefault.jpg","YouTube 影片截圖：えびかに合戦札幌本店（街ログ）","https://www.youtube.com/watch?v=nkLl2AJymAY",1],["https://i.ytimg.com/vi/64k3Mgxu96Y/hqdefault.jpg","YouTube 影片截圖：えびかに合戦札幌本店 三大蟹吃到飽實吃","https://www.youtube.com/watch?v=64k3Mgxu96Y",1]],"f-crabhouse":[],"f-den":[["https://tblg.k-img.com/restaurant/images/Rvw/289881/640x640_rect_99cd93a4fdffc06e3bbe004519f40d7f.jpg","Tabelog 網友照片","https://tabelog.com/hokkaido/A0101/A010103/1075653/",0],["https://tblg.k-img.com/restaurant/images/Rvw/289881/640x640_rect_0f7d4dd8a72d150103b8475c358de81e.jpg","Tabelog 網友照片","https://tabelog.com/hokkaido/A0101/A010103/1075653/",0],["https://tblg.k-img.com/restaurant/images/Rvw/289881/640x640_rect_d2b49f98768b0bcbfd0a7a1f3d8006f9.jpg","Tabelog 網友照片","https://tabelog.com/hokkaido/A0101/A010103/1075653/",0],["https://i.ytimg.com/vi/er3FlL4fcJM/hqdefault.jpg","YouTube 影片截圖：ジャパニーズビュッフェダイニング伝 實吃","https://www.youtube.com/watch?v=er3FlL4fcJM",1]],"f-nanda":[["https://g-nanda.com/wp-content/themes/threego/asset/img/page/menu/menu-pic-01.webp","官網照片","https://g-nanda.com/",0],["https://g-nanda.com/wp-content/themes/threego/asset/img/page/menu/menu-pic-02.webp","官網照片","https://g-nanda.com/",0],["https://g-nanda.com/wp-content/themes/threego/asset/img/page/menu/menu-pic-03.webp","官網照片","https://g-nanda.com/",0],["https://i.ytimg.com/vi/rBThzMwA-oY/hqdefault.jpg","YouTube 影片截圖：札幌 難陀 NANDA 吃到飽","https://www.youtube.com/watch?v=rBThzMwA-oY",1]],"f-harbor":[["https://hotelabest-sapporo.com/harbor/assets/menu/crab.jpg","官網照片","https://hotelabest-sapporo.com/harbor/index.html",0],["https://hotelabest-sapporo.com/harbor/assets/menu/sushi.jpg","官網照片","https://hotelabest-sapporo.com/harbor/index.html",0],["https://hotelabest-sapporo.com/harbor/assets/menu/scallop.jpg","官網照片","https://hotelabest-sapporo.com/harbor/index.html",0],["https://i.ytimg.com/vi/PxcxT9Zp71Q/hqdefault.jpg","YouTube 影片截圖：The HARBOR SAPPORO 北海道自助餐","https://www.youtube.com/watch?v=PxcxT9Zp71Q",1]],"f-beer":[["https://rimage.gnst.jp/rest/img/3k8fpbb40000/s_003o.jpg?t=1755604686","ぐるなび店家頁","https://r.gnavi.co.jp/h135715/menu1/",0],["https://rimage.gnst.jp/rest/img/3k8fpbb40000/s_0n6p.jpg?t=1755604670","ぐるなび店家頁","https://r.gnavi.co.jp/h135715/menu1/",0],["https://rimage.gnst.jp/rest/img/3k8fpbb40000/s_0n6u.jpg?t=1755604655","ぐるなび店家頁","https://r.gnavi.co.jp/h135715/menu1/",0],["https://i.ytimg.com/vi/68bIxqgkT8E/hqdefault.jpg","YouTube 影片截圖：すすきの北海道ビール園 蟹和成吉思汗吃到飽","https://www.youtube.com/watch?v=68bIxqgkT8E",1]],"f-kagayoi":[],"f-oneviking":[],"f-shabujin":[],"g-daruma":[["https://tblg.k-img.com/resize/660x370c/restaurant/images/Rvw/252622/2ea62ff903b85f96497479afd56ccf38.jpg?token=1945c34&api=v2","Tabelog 網友照片","https://tabelog.com/hokkaido/A0101/A010103/1000007/",0],["https://tblg.k-img.com/resize/660x370c/restaurant/images/Rvw/252622/82adfca382975b916a5c29da2fcca7b5.jpg?token=50cff17&api=v2","Tabelog 網友照片","https://tabelog.com/hokkaido/A0101/A010103/1000007/",0],["https://tblg.k-img.com/restaurant/images/Rvw/295242/640x640_rect_18256d35fefa50424daac3d663a23743.jpg","Tabelog 網友照片","https://tabelog.com/hokkaido/A0101/A010103/1000007/",0],["https://i.ytimg.com/vi/Qbp4gfsiDsM/hqdefault.jpg","YouTube 影片截圖：札幌すすきの｜ジンギスカンだるま本店","https://www.youtube.com/watch?v=Qbp4gfsiDsM",1]],"g-shirokuma":[["https://tblg.k-img.com/restaurant/images/Rvw/52857/640x640_rect_52857740.jpg","Tabelog 網友照片","https://tabelog.com/hokkaido/A0101/A010103/1000800/",0],["https://tblg.k-img.com/restaurant/images/Rvw/52857/640x640_rect_52857731.jpg","Tabelog 網友照片","https://tabelog.com/hokkaido/A0101/A010103/1000800/",0],["https://tblg.k-img.com/restaurant/images/Rvw/52857/640x640_rect_52857725.jpg","Tabelog 網友照片","https://tabelog.com/hokkaido/A0101/A010103/1000800/",0],["https://i.ytimg.com/vi/fIXzC41EHlE/hqdefault.jpg","YouTube 影片截圖：札幌ジンギスカン しろくま 札幌本店（GouTube北海道）","https://www.youtube.com/watch?v=fIXzC41EHlE",1]],"g-hige":[["https://i.ytimg.com/vi/2UUYLyFcX3A/hqdefault.jpg","YouTube 影片截圖：ひげのうし 南5条店（分店，不是本店）實吃","https://www.youtube.com/watch?v=2UUYLyFcX3A",1]],"g-yamagoya":[["https://i.ytimg.com/vi/xbgG9vjwzOo/hqdefault.jpg","YouTube 影片截圖：生ラムジンギスカン 山小屋 すすきの（あお散歩）","https://www.youtube.com/watch?v=xbgG9vjwzOo",1],["https://i.ytimg.com/vi/NnfPqrhjs_o/hqdefault.jpg","YouTube 影片截圖：生ラムジンギスカン 山小屋（GouTube北海道）","https://www.youtube.com/watch?v=NnfPqrhjs_o",1]],"g-yuhi":[["https://i.ytimg.com/vi/lZfF445mpHM/hqdefault.jpg","YouTube 影片截圖：極み塩熟成ジンギスカン ゆうひ【すすきの】","https://www.youtube.com/watch?v=lZfF445mpHM",1]],"g-tettetsu":[["https://i.ytimg.com/vi/WqPVKMWhC6w/hqdefault.jpg","YouTube 影片截圖：ススキノ「ジンギスカン十鉄」厚切りラム","https://www.youtube.com/watch?v=WqPVKMWhC6w",1],["https://i.ytimg.com/vi/2-TjVRE3n-s/hqdefault.jpg","YouTube 影片截圖：札幌ススキノグルメ・十鉄","https://www.youtube.com/watch?v=2-TjVRE3n-s",1]],"g-matsuo":[["https://tblg.k-img.com/resize/660x370c/restaurant/images/Rvw/174742/b64daa0f85dcff18064944680e39e029.jpg?token=a0b80c6&api=v2","Tabelog 網友照片","https://tabelog.com/hokkaido/A0101/A010101/1025845/",0],["https://tblg.k-img.com/resize/660x370c/restaurant/images/Rvw/358274/48e07be995a5c0e7fc9a038550aed625.jpg?token=a057fcd&api=v2","Tabelog 網友照片","https://tabelog.com/hokkaido/A0101/A010101/1025845/",0],["https://tblg.k-img.com/resize/660x370c/restaurant/images/Rvw/358274/57dffd60f1b21c5888a9e9a6cc6731ac.jpg?token=9bd87b8&api=v2","Tabelog 網友照片","https://tabelog.com/hokkaido/A0101/A010101/1025845/",0],["https://i.ytimg.com/vi/hXCuhMXwFaQ/hqdefault.jpg","YouTube 影片截圖：松尾ジンギスカン 札幌（影片沒寫是哪間分店）","https://www.youtube.com/watch?v=hXCuhMXwFaQ",1]],"g-sapporobeer":[["https://commons.wikimedia.org/wiki/Special:FilePath/Sapporo_Beer_Museum.jpg?width=960","維基共享資源 · MIKI Yoshihito（MrPanyGoff 修圖） · CC BY 2.0","https://commons.wikimedia.org/wiki/File:Sapporo_Beer_Museum.jpg",0],["https://i.ytimg.com/vi/mdXxUTwy2uo/hqdefault.jpg","YouTube 影片截圖：サッポロビール園 羊肉吃到飽","https://www.youtube.com/watch?v=mdXxUTwy2uo",1]],"n-tsukemen1":[["https://tblg.k-img.com/restaurant/images/Rvw/378354/640x640_rect_42da1c9cbf6dca993018827fea306cd4.jpg","Tabelog 網友照片","https://tabelog.com/hokkaido/A0101/A010103/1074942/",0],["https://tblg.k-img.com/restaurant/images/Rvw/364864/640x640_rect_e26a9b9d3be5ea730fdad9e9944796dd.jpg","Tabelog 網友照片","https://tabelog.com/hokkaido/A0101/A010103/1074942/",0],["https://tblg.k-img.com/restaurant/images/Rvw/318664/640x640_rect_ba87ffd59a10924de2d344b30cb01e23.jpg","Tabelog 網友照片","https://tabelog.com/hokkaido/A0101/A010103/1074942/",0]],"n-araton":[["https://i.ytimg.com/vi/LtEwrcx-xV0/hqdefault.jpg","YouTube 影片截圖：札幌場外市場 あらとんのつけ麺","https://www.youtube.com/watch?v=LtEwrcx-xV0",1],["https://i.ytimg.com/vi/RrRQzuo5FP8/hqdefault.jpg","YouTube 影片截圖：あらとん 本店","https://www.youtube.com/watch?v=RrRQzuo5FP8",1]],"n-takahashi":[["https://i.ytimg.com/vi/dSwyIsnPSyQ/hqdefault.jpg","YouTube 影片截圖：麺屋 高橋 つけめん","https://www.youtube.com/watch?v=dSwyIsnPSyQ",1]],"n-sumire":[["https://tblg.k-img.com/resize/660x370c/restaurant/images/Rvw/167169/1c615e4cf2ca17c16f0c07ac31c944c9.jpg?token=ef568a6&api=v2","Tabelog 網友照片","https://tabelog.com/hokkaido/A0101/A010103/1009050/",0],["https://commons.wikimedia.org/wiki/Special:FilePath/151010_Sapporo_ramen_at_Susukino_Sapporo_Hokkaido_Japan01s.jpg?width=960","維基共享資源 · 663highland · CC BY 2.5","https://commons.wikimedia.org/wiki/File:151010_Sapporo_ramen_at_Susukino_Sapporo_Hokkaido_Japan01s.jpg",0],["https://tblg.k-img.com/resize/660x370c/restaurant/images/Rvw/167169/24b0bfb200252507b42ee524ca733c63.jpg?token=1a4b93d&api=v2","Tabelog 網友照片","https://tabelog.com/hokkaido/A0101/A010103/1009050/",0],["https://i.ytimg.com/vi/JPT8VAQT3m4/hqdefault.jpg","YouTube 影片截圖：すみれ 札幌すすきの店（GouTube北海道）","https://www.youtube.com/watch?v=JPT8VAQT3m4",1]],"n-saimi":[["https://i.ytimg.com/vi/lk7Fb72fWjE/hqdefault.jpg","YouTube 影片截圖：札幌 味噌らーめん 麺屋 彩未","https://www.youtube.com/watch?v=lk7Fb72fWjE",1],["https://i.ytimg.com/vi/iOMTx5yC97g/hqdefault.jpg","YouTube 影片截圖：味噌ラーメンの超人気店「麺屋彩未」実食レポート","https://www.youtube.com/watch?v=iOMTx5yC97g",1]],"n-ichigen":[["https://commons.wikimedia.org/wiki/Special:FilePath/%E3%81%88%E3%81%B3%E3%81%9D%E3%81%B0_%E4%B8%80%E5%B9%BB_%E3%81%88%E3%81%B3%E3%81%97%E3%81%8A_%E3%81%9D%E3%81%AE%E3%81%BE%E3%81%BE_(7312494714).jpg?width=960","維基共享資源 · y_ogagaga · CC BY 2.0","https://commons.wikimedia.org/wiki/File:%E3%81%88%E3%81%B3%E3%81%9D%E3%81%B0_%E4%B8%80%E5%B9%BB_%E3%81%88%E3%81%B3%E3%81%97%E3%81%8A_%E3%81%9D%E3%81%AE%E3%81%BE%E3%81%BE_(7312494714).jpg",0],["https://i.ytimg.com/vi/pyff2GQhdJM/hqdefault.jpg","YouTube 影片截圖：えびそば一幻 新千歳空港店","https://www.youtube.com/watch?v=pyff2GQhdJM",1],["https://i.ytimg.com/vi/gPsJWtJfY4g/hqdefault.jpg","YouTube 影片截圖：新千歲機場 一幻拉麵（中文）","https://www.youtube.com/watch?v=gPsJWtJfY4g",1]],"n-keyaki":[["https://commons.wikimedia.org/wiki/Special:FilePath/%E3%81%91%E3%82%84%E3%81%8D_%E6%9C%AD%E5%B9%8C%E5%91%B3%E5%99%8C%E3%83%A9%E3%83%BC%E3%83%A1%E3%83%B32752_01.jpg?width=960","維基共享資源 · 経済特区 · CC BY-SA 4.0","https://commons.wikimedia.org/wiki/File:%E3%81%91%E3%82%84%E3%81%8D_%E6%9C%AD%E5%B9%8C%E5%91%B3%E5%99%8C%E3%83%A9%E3%83%BC%E3%83%A1%E3%83%B32752_01.jpg",0],["https://i.ytimg.com/vi/uZDKhqaSsdI/hqdefault.jpg","YouTube 影片截圖：札幌味噌拉麺専門店 けやき すすきの本店","https://www.youtube.com/watch?v=uZDKhqaSsdI",1],["https://i.ytimg.com/vi/avYDjC9AqI0/hqdefault.jpg","YouTube 影片截圖：すすきので食べたい味噌ラーメン『けやき』","https://www.youtube.com/watch?v=avYDjC9AqI0",1]],"n-darumaken":[["https://tblg.k-img.com/restaurant/images/Rvw/43907/640x640_rect_43907376.jpg","Tabelog 網友照片","https://tabelog.com/hokkaido/A0101/A010103/1000510/",0],["https://tblg.k-img.com/restaurant/images/Rvw/43907/640x640_rect_43907374.jpg","Tabelog 網友照片","https://tabelog.com/hokkaido/A0101/A010103/1000510/",0],["https://tblg.k-img.com/restaurant/images/Rvw/27867/640x640_rect_27867558.jpg","Tabelog 網友照片","https://tabelog.com/hokkaido/A0101/A010103/1000510/",0],["https://i.ytimg.com/vi/jvJkFaEqsRE/hqdefault.jpg","YouTube 影片截圖：老舗「だるま軒」醤油ラーメン","https://www.youtube.com/watch?v=jvJkFaEqsRE",1]],"s-nijo":[["https://i.ytimg.com/vi/S5_oBhEFxos/hqdefault.jpg","YouTube 影片截圖：並んででも食べたい海鮮丼！札幌 二条市場","https://www.youtube.com/watch?v=S5_oBhEFxos",1],["https://i.ytimg.com/vi/WD2dTyq5xu0/hqdefault.jpg","YouTube 影片截圖：札幌二条市場でお店巡り","https://www.youtube.com/watch?v=WD2dTyq5xu0",1]],"s-jogai":[["https://i.ytimg.com/vi/r-m2U_MczQU/hqdefault.jpg","YouTube 影片截圖：札幌市中央卸売市場 場外市場 紹介動画","https://www.youtube.com/watch?v=r-m2U_MczQU",1],["https://i.ytimg.com/vi/6HhsgtJmOss/hqdefault.jpg","YouTube 影片截圖：札幌場外市場 早朝探索","https://www.youtube.com/watch?v=6HhsgtJmOss",1]],"n-daiou":[["https://i.ytimg.com/vi/09W9dNUtgz0/hqdefault.jpg","YouTube 影片截圖：登別地獄谷「ラーメン大王」地獄の10丁目","https://www.youtube.com/watch?v=09W9dNUtgz0",1]],"s-garaku":[["https://www.s-garaku.com/common/img/main/slider/slider01.jpg","官網照片","https://www.s-garaku.com/",0],["https://www.s-garaku.com/common/img/main/slider/slider02.jpg","官網照片","https://www.s-garaku.com/",0],["https://www.s-garaku.com/common/img/main/slider/slider03.jpg","官網照片","https://www.s-garaku.com/",0],["https://i.ytimg.com/vi/IeCemF0YyWw/hqdefault.jpg","YouTube 影片截圖：スープカレーGARAKU 行列店","https://www.youtube.com/watch?v=IeCemF0YyWw",1]],"s-zenan":[["https://tblg.k-img.com/restaurant/images/Rvw/320127/640x640_rect_932f75d4ea28eb03db54da5ec8e7c7b0.jpg","Tabelog 網友照片","https://tabelog.com/hokkaido/A0106/A010601/1000925/",0],["https://tblg.k-img.com/restaurant/images/Rvw/320127/640x640_rect_c568290fef9b0ec71a10419cc760eb51.jpg","Tabelog 網友照片","https://tabelog.com/hokkaido/A0106/A010601/1000925/",0],["https://tblg.k-img.com/restaurant/images/Rvw/320127/640x640_rect_319c4ecc43e1ffae706a6b11013da8b2.jpg","Tabelog 網友照片","https://tabelog.com/hokkaido/A0106/A010601/1000925/",0],["https://i.ytimg.com/vi/9nxBqMk2eHQ/hqdefault.jpg","YouTube 影片截圖：小樽「おたる政寿司 ぜん庵」實吃","https://www.youtube.com/watch?v=9nxBqMk2eHQ",1]],"s-sankaku":[["https://commons.wikimedia.org/wiki/Special:FilePath/%E4%B8%89%E8%A7%92%E5%B8%82%E5%A0%B4,_%E5%B0%8F%E6%A8%BD,_%E5%8C%97%E6%B5%B7%E9%81%93,_%E6%97%A5%E6%9C%AC,_Otaru,_Hokkaido,_Japan,_%E3%81%8A%E3%81%9F%E3%82%8B%E3%81%97,_%E3%81%BB%E3%81%A3%E3%81%8B%E3%81%84%E3%81%A9%E3%81%86,_%E3%81%AB%E3%81%A3%E3%81%BD%E3%82%93,_%E3%81%AB%E3%81%BB%E3%82%93_(47763328802).jpg?width=960","維基共享資源 · bryan... · CC BY-SA 2.0","https://commons.wikimedia.org/wiki/File:%E4%B8%89%E8%A7%92%E5%B8%82%E5%A0%B4,_%E5%B0%8F%E6%A8%BD,_%E5%8C%97%E6%B5%B7%E9%81%93,_%E6%97%A5%E6%9C%AC,_Otaru,_Hokkaido,_Japan,_%E3%81%8A%E3%81%9F%E3%82%8B%E3%81%97,_%E3%81%BB%E3%81%A3%E3%81%8B%E3%81%84%E3%81%A9%E3%81%86,_%E3%81%AB%E3%81%A3%E3%81%BD%E3%82%93,_%E3%81%AB%E3%81%BB%E3%82%93_(47763328802).jpg",0],["https://i.ytimg.com/vi/O0ECoPP-wBI/hqdefault.jpg","YouTube 影片截圖：小樽三角市場 滝波食堂の絶品海鮮丼","https://www.youtube.com/watch?v=O0ECoPP-wBI",1],["https://i.ytimg.com/vi/Wk2j33x9LvI/hqdefault.jpg","YouTube 影片截圖：小樽元祖わがまま丼 滝波食堂","https://www.youtube.com/watch?v=Wk2j33x9LvI",1]],"s-prativo":[["https://tblg.k-img.com/restaurant/images/Rvw/12946/640x640_rect_12946927.jpg","Tabelog 網友照片","https://tabelog.com/hokkaido/A0106/A010603/1033771/",0],["https://tblg.k-img.com/restaurant/images/Rvw/12946/640x640_rect_12946896.jpg","Tabelog 網友照片","https://tabelog.com/hokkaido/A0106/A010603/1033771/",0],["https://tblg.k-img.com/restaurant/images/Rvw/247048/640x640_rect_d89457c05a92b2ed6e927e2a6fc8a8f4.jpg","Tabelog 網友照片","https://tabelog.com/hokkaido/A0106/A010603/1033771/",0],["https://i.ytimg.com/vi/E97MdB2Vvl0/hqdefault.jpg","YouTube 影片截圖：ニセコ高橋牧場 プラティーヴォ 午餐自助","https://www.youtube.com/watch?v=E97MdB2Vvl0",1]],"s-naruto":[["https://i.ytimg.com/vi/ky0260qeMI4/hqdefault.jpg","YouTube 影片截圖：若鶏時代 なると 本店（グルメ刑事の法則）","https://www.youtube.com/watch?v=ky0260qeMI4",1],["https://i.ytimg.com/vi/Ba8B-4nx5gU/hqdefault.jpg","YouTube 影片截圖：小樽名物若鶏半身揚げ「なると本店」密着","https://www.youtube.com/watch?v=Ba8B-4nx5gU",1]],"s-treasure":[],"s-suage":[["https://tblg.k-img.com/restaurant/images/Rvw/383657/640x640_rect_a552765a15e13a975f61a851ce760d47.jpg","Tabelog 網友照片","https://tabelog.com/hokkaido/A0101/A010103/1055584/",0],["https://tblg.k-img.com/restaurant/images/Rvw/383657/640x640_rect_e5657191e605649906efbf763b298f0f.jpg","Tabelog 網友照片","https://tabelog.com/hokkaido/A0101/A010103/1055584/",0],["https://tblg.k-img.com/restaurant/images/Rvw/383565/640x640_rect_9eb642680214ec3857ab526e1cfb006a.jpg","Tabelog 網友照片","https://tabelog.com/hokkaido/A0101/A010103/1055584/",0],["https://i.ytimg.com/vi/LoS17w1xhfg/hqdefault.jpg","YouTube 影片截圖：Soup Curry Suage+（すあげプラス）","https://www.youtube.com/watch?v=LoS17w1xhfg",1]],"s-hanamaru":[["https://tblg.k-img.com/restaurant/images/Rvw/11033/640x640_rect_11033558.jpg","Tabelog 網友照片","https://tabelog.com/hokkaido/A0101/A010101/1001102/",0],["https://tblg.k-img.com/restaurant/images/Rvw/11033/640x640_rect_11033559.jpg","Tabelog 網友照片","https://tabelog.com/hokkaido/A0101/A010101/1001102/",0],["https://tblg.k-img.com/restaurant/images/Rvw/11033/640x640_rect_11033560.jpg","Tabelog 網友照片","https://tabelog.com/hokkaido/A0101/A010101/1001102/",0],["https://i.ytimg.com/vi/AbD668YQXUU/hqdefault.jpg","YouTube 影片截圖：根室花まる JRタワーステラプレイス店","https://www.youtube.com/watch?v=AbD668YQXUU",1]],"s-masa":[["https://tblg.k-img.com/restaurant/images/Rvw/38274/640x640_rect_38274254.jpg","Tabelog 網友照片","https://tabelog.com/hokkaido/A0106/A010601/1000209/",0],["https://tblg.k-img.com/restaurant/images/Rvw/38274/640x640_rect_38274255.jpg","Tabelog 網友照片","https://tabelog.com/hokkaido/A0106/A010601/1000209/",0],["https://tblg.k-img.com/restaurant/images/Rvw/38274/640x640_rect_38274251.jpg","Tabelog 網友照片","https://tabelog.com/hokkaido/A0106/A010601/1000209/",0],["https://i.ytimg.com/vi/W2UindhI3v4/hqdefault.jpg","YouTube 影片截圖：おたる政寿司本店 實吃","https://www.youtube.com/watch?v=W2UindhI3v4",1]],"s-takeda":[["https://i.ytimg.com/vi/EErUgjpzt0Y/hqdefault.jpg","YouTube 影片截圖：三角市場 味処たけだ 海鮮丼と朝定食","https://www.youtube.com/watch?v=EErUgjpzt0Y",1],["https://i.ytimg.com/vi/fpXjdkxq7wc/hqdefault.jpg","YouTube 影片截圖：武田鮮魚店直営 味処たけだ","https://www.youtube.com/watch?v=fpXjdkxq7wc",1]],"d-letao":[["https://www.visit-hokkaido.jp/lsc/upfile/spot/0001/0018/10018_1_l.jpg","北海道官方觀光網站","https://www.visit-hokkaido.jp/spot/detail_10018.html",0],["https://www.visit-hokkaido.jp/lsc/upfile/spot/0001/0018/10018_5_l.jpg","北海道官方觀光網站","https://www.visit-hokkaido.jp/spot/detail_10018.html",0],["https://www.visit-hokkaido.jp/lsc/upfile/spot/0001/0018/10018_2_l.jpg","北海道官方觀光網站","https://www.visit-hokkaido.jp/spot/detail_10018.html",0],["https://i.ytimg.com/vi/sGlBFw8oQIM/hqdefault.jpg","YouTube 影片截圖：小樽洋菓子舗ルタオ 堺町","https://www.youtube.com/watch?v=sGlBFw8oQIM",1]],"d-kitakaro":[["https://www.visit-hokkaido.jp/lsc/upfile/spot/0001/2970/12970_1_l.jpg","北海道官方觀光網站","https://www.visit-hokkaido.jp/spot/detail_12970.html",0],["https://www.visit-hokkaido.jp/lsc/upfile/spot/0001/2970/12970_2_l.jpg","北海道官方觀光網站","https://www.visit-hokkaido.jp/spot/detail_12970.html",0],["https://www.visit-hokkaido.jp/lsc/upfile/spot/0001/2970/12970_3_l.jpg","北海道官方觀光網站","https://www.visit-hokkaido.jp/spot/detail_12970.html",0],["https://i.ytimg.com/vi/Moz4ZYFwXMk/hqdefault.jpg","YouTube 影片截圖：歴史と文化薫るカフェ 北菓楼札幌本館","https://www.youtube.com/watch?v=Moz4ZYFwXMk",1]],"d-rokkatei":[["https://static.gltjp.com/glt/data/directory/14000/13550/20220829_171019_d18a6805_w640.webp","GLTJP 店家介紹","https://www.gltjp.com/ja/directory/item/13550/",0],["https://static.gltjp.com/glt/data/directory/14000/13550/20220829_171058_b9e0e027_w640.webp","GLTJP 店家介紹","https://www.gltjp.com/ja/directory/item/13550/",0],["https://static.gltjp.com/glt/data/directory/14000/13550/20220829_170918_7db52cf9_w640.webp","GLTJP 店家介紹","https://www.gltjp.com/ja/directory/item/13550/",0],["https://i.ytimg.com/vi/gaaJN-LqMF8/hqdefault.jpg","YouTube 影片截圖：六花亭 札幌本店へ行ってみた","https://www.youtube.com/watch?v=gaaJN-LqMF8",1]],"p-odori":[["https://commons.wikimedia.org/wiki/Special:FilePath/Hokkaido_Sapporo_Odori_Park.jpg?width=960","維基共享資源 · Nkns · CC BY-SA 3.0","https://commons.wikimedia.org/wiki/File:Hokkaido_Sapporo_Odori_Park.jpg",0],["https://i.ytimg.com/vi/2YiTKhT7Wyw/hqdefault.jpg","YouTube 影片截圖：札幌冬さんぽ テレビ塔からの眺め＆大通公園散策","https://www.youtube.com/watch?v=2YiTKhT7Wyw",1]],"p-tv":[["https://commons.wikimedia.org/wiki/Special:FilePath/Sapporo_TV_tower-20091013-RM-162316.jpg?width=960","維基共享資源 · Ermell · CC BY-SA 4.0","https://commons.wikimedia.org/wiki/File:Sapporo_TV_tower-20091013-RM-162316.jpg",0],["https://i.ytimg.com/vi/2YiTKhT7Wyw/hqdefault.jpg","YouTube 影片截圖：札幌冬さんぽ テレビ塔からの眺め＆大通公園散策","https://www.youtube.com/watch?v=2YiTKhT7Wyw",1]],"p-tanuki":[["https://commons.wikimedia.org/wiki/Special:FilePath/Tanukikoji_Shopping_Arcade_-_Jul_21,_2023.jpg?width=960","維基共享資源 · MIKI Yoshihito · CC BY 2.0","https://commons.wikimedia.org/wiki/File:Tanukikoji_Shopping_Arcade_-_Jul_21,_2023.jpg",0],["https://i.ytimg.com/vi/cA3DGL2Bu_o/hqdefault.jpg","YouTube 影片截圖：狸小路商店街 土產店、拉麵店、扭蛋店（中文）","https://www.youtube.com/watch?v=cA3DGL2Bu_o",1]],"p-moiwa":[["https://commons.wikimedia.org/wiki/Special:FilePath/City_nightscape_of_Sapporo_from_Mt._Moiwa_20260703b.jpg?width=960","維基共享資源 · 掬茶 · CC BY-SA 4.0","https://commons.wikimedia.org/wiki/File:City_nightscape_of_Sapporo_from_Mt._Moiwa_20260703b.jpg",0]],"p-jingu":[["https://commons.wikimedia.org/wiki/Special:FilePath/Hokkaido_Shrine_Tongu_2.jpg?width=960","維基共享資源 · Dariusz Jemielniak (\"Pundit\") · CC BY-SA 4.0","https://commons.wikimedia.org/wiki/File:Hokkaido_Shrine_Tongu_2.jpg",0]],"p-shiroi":[["https://commons.wikimedia.org/wiki/Special:FilePath/Shiroi_Koibito_Park_20260703g.jpg?width=960","維基共享資源 · 掬茶 · CC BY-SA 4.0","https://commons.wikimedia.org/wiki/File:Shiroi_Koibito_Park_20260703g.jpg",0]],"p-teine":[["https://commons.wikimedia.org/wiki/Special:FilePath/Sapporo_Teine_Ski_Resort._(31250544382).jpg?width=960","維基共享資源 · MIKI Yoshihito · CC BY 2.0","https://commons.wikimedia.org/wiki/File:Sapporo_Teine_Ski_Resort._(31250544382).jpg",0]],"p-jozan":[["https://commons.wikimedia.org/wiki/Special:FilePath/Jozankei_Onsen,_Sapporo,_Hokkaido_Prefecture;_January_2018_(12).jpg?width=960","維基共享資源 · MIKI Yoshihito · CC BY 2.0","https://commons.wikimedia.org/wiki/File:Jozankei_Onsen,_Sapporo,_Hokkaido_Prefecture;_January_2018_(12).jpg",0],["https://i.ytimg.com/vi/s5xHS3OdX2Y/hqdefault.jpg","YouTube 影片截圖：定山渓の巡り方 温泉街をぶらり散歩","https://www.youtube.com/watch?v=s5xHS3OdX2Y",1],["https://i.ytimg.com/vi/QNOaRZ-o4kw/hqdefault.jpg","YouTube 影片截圖：冬の定山渓温泉・豊平峡温泉 ドライブ","https://www.youtube.com/watch?v=QNOaRZ-o4kw",1]],"p-nakayama":[["https://i.ytimg.com/vi/IdELMgtP7_c/hqdefault.jpg","YouTube 影片截圖：道の駅望洋中山 中山峠名物あげいも","https://www.youtube.com/watch?v=IdELMgtP7_c",1]],"p-nobori":[["https://commons.wikimedia.org/wiki/Special:FilePath/Jigokudani_(Hell_Valley),_Noboribetsu_Onsen,_Hokkaido,_April_2023_10.jpg?width=960","維基共享資源 · Calistemon · CC BY-SA 4.0","https://commons.wikimedia.org/wiki/File:Jigokudani_(Hell_Valley),_Noboribetsu_Onsen,_Hokkaido,_April_2023_10.jpg",0],["https://i.ytimg.com/vi/5l2dn9Q6lQ0/hqdefault.jpg","YouTube 影片截圖：冬の北海道への旅 登別温泉＆登別地獄谷","https://www.youtube.com/watch?v=5l2dn9Q6lQ0",1],["https://i.ytimg.com/vi/QmhklopTthU/hqdefault.jpg","YouTube 影片截圖：登別地獄谷｜大湯沼｜天然足湯（中文）","https://www.youtube.com/watch?v=QmhklopTthU",1]],"p-showa":[["https://commons.wikimedia.org/wiki/Special:FilePath/130922_Showa-shinzan_Sobetsu_Hokkaido_Japan01s3.jpg?width=960","維基共享資源 · 663highland · CC BY 2.5","https://commons.wikimedia.org/wiki/File:130922_Showa-shinzan_Sobetsu_Hokkaido_Japan01s3.jpg",0],["https://i.ytimg.com/vi/vxS8bn_0fpU/hqdefault.jpg","YouTube 影片截圖：【4K前面展望】有珠山ロープウェイ 昭和新山～有珠山頂","https://www.youtube.com/watch?v=vxS8bn_0fpU",1],["https://i.ytimg.com/vi/H44IL5lK-NA/hqdefault.jpg","YouTube 影片截圖：洞爺湖・昭和新山・有珠山ロープウェイに行ってみた","https://www.youtube.com/watch?v=H44IL5lK-NA",1]],"p-toya":[["https://commons.wikimedia.org/wiki/Special:FilePath/130922_Lake_Toya_Toyako_Hokkaido_Japan03s3.jpg?width=960","維基共享資源 · 663highland · CC BY 2.5","https://commons.wikimedia.org/wiki/File:130922_Lake_Toya_Toyako_Hokkaido_Japan03s3.jpg",0],["https://i.ytimg.com/vi/pWpR7PBGoHk/hqdefault.jpg","YouTube 影片截圖：冬の洞爺湖へ日帰りひとり旅","https://www.youtube.com/watch?v=pWpR7PBGoHk",1],["https://i.ytimg.com/vi/C4jtoLAgV20/hqdefault.jpg","YouTube 影片截圖：在北海道洞爺湖散步和泡溫泉的一天（中文）","https://www.youtube.com/watch?v=C4jtoLAgV20",1]],"p-canal":[["https://commons.wikimedia.org/wiki/Special:FilePath/%E5%B0%8F%E6%A8%BD%E9%9B%AA%E3%81%82%E3%81%8B%E3%82%8A%E3%81%AE%E8%B7%AF2013%EF%BC%88Otaru_Snow_Light_Path_2013%EF%BC%89_-_panoramio_(3).jpg?width=960","維基共享資源 · t-konno · CC BY-SA 3.0","https://commons.wikimedia.org/wiki/File:%E5%B0%8F%E6%A8%BD%E9%9B%AA%E3%81%82%E3%81%8B%E3%82%8A%E3%81%AE%E8%B7%AF2013%EF%BC%88Otaru_Snow_Light_Path_2013%EF%BC%89_-_panoramio_(3).jpg",0],["https://i.ytimg.com/vi/mEGAl5YVCzU/hqdefault.jpg","YouTube 影片截圖：冬の小樽運河 ノスタルジックな雪景色（4K）","https://www.youtube.com/watch?v=mEGAl5YVCzU",1],["https://i.ytimg.com/vi/OazGWagE8n8/hqdefault.jpg","YouTube 影片截圖：冬の小樽運河 夜散歩","https://www.youtube.com/watch?v=OazGWagE8n8",1]],"p-sakai":[["https://commons.wikimedia.org/wiki/Special:FilePath/Sakaimachi_street_Otaru_Hokkaido11n.jpg?width=960","維基共享資源 · 663highland · CC BY 2.5","https://commons.wikimedia.org/wiki/File:Sakaimachi_street_Otaru_Hokkaido11n.jpg",0],["https://i.ytimg.com/vi/KfeF3zS0UzM/hqdefault.jpg","YouTube 影片截圖：堺町通り商店街ウォーク【4K】","https://www.youtube.com/watch?v=KfeF3zS0UzM",1],["https://i.ytimg.com/vi/7LVXEK6UnTo/hqdefault.jpg","YouTube 影片截圖：小樽堺町通り 食べ歩きやお土産","https://www.youtube.com/watch?v=7LVXEK6UnTo",1]],"p-clock":[["https://i.ytimg.com/vi/GJzM51Gk4O4/hqdefault.jpg","YouTube 影片截圖：札幌市時計台（旧札幌農学校演武場）","https://www.youtube.com/watch?v=GJzM51Gk4O4",1]],"p-beermuseum":[["https://i.ytimg.com/vi/9MezO_fuFBg/hqdefault.jpg","YouTube 影片截圖：サッポロビール博物館（街ログ）","https://www.youtube.com/watch?v=9MezO_fuFBg",1],["https://i.ytimg.com/vi/cuF743rORoM/hqdefault.jpg","YouTube 影片截圖：札幌啤酒博物館（中文）","https://www.youtube.com/watch?v=cuF743rORoM",1]],"p-bear":[["https://i.ytimg.com/vi/q5ltAcPCeCY/hqdefault.jpg","YouTube 影片截圖：【のぼりべつクマ牧場 公式】おやつアピールランキング","https://www.youtube.com/watch?v=q5ltAcPCeCY",1]],"p-cruise":[["https://i.ytimg.com/vi/-ufcEGWwP1M/hqdefault.jpg","YouTube 影片截圖：秋景色の洞爺湖を航行する遊覧船「エスポアール」","https://www.youtube.com/watch?v=-ufcEGWwP1M",1],["https://i.ytimg.com/vi/odbPmJScn1s/hqdefault.jpg","YouTube 影片截圖：洞爺湖 遊覧船で中島散策","https://www.youtube.com/watch?v=odbPmJScn1s",1]],"p-silo":[["https://i.ytimg.com/vi/zjDCawWuaXs/hqdefault.jpg","YouTube 影片截圖：【洞爺湖 サイロ展望台】道内屈指の展望台","https://www.youtube.com/watch?v=zjDCawWuaXs",1],["https://i.ytimg.com/vi/I3UswT5nMUs/hqdefault.jpg","YouTube 影片截圖：【北海道旅遊】洞爺湖展望台。サイロ展望台（中文）","https://www.youtube.com/watch?v=I3UswT5nMUs",1]],"p-orgel":[["https://i.ytimg.com/vi/BvPFoVJpics/hqdefault.jpg","YouTube 影片截圖：小樽オルゴール堂 本館 蒸気からくり時計","https://www.youtube.com/watch?v=BvPFoVJpics",1],["https://i.ytimg.com/vi/8-ugs2Rx1_k/hqdefault.jpg","YouTube 影片截圖：『小樽オルゴール堂』本館の魅力","https://www.youtube.com/watch?v=8-ugs2Rx1_k",1]],"p-kitaichi":[["https://i.ytimg.com/vi/hPZB_JKLckI/hqdefault.jpg","YouTube 影片截圖：小樽 北一硝子 三号館《洋のフロア》","https://www.youtube.com/watch?v=hPZB_JKLckI",1],["https://i.ytimg.com/vi/lkG4UNpEYBU/hqdefault.jpg","YouTube 影片截圖：一度は行きたいこんなカフェ 小樽・北一ホール","https://www.youtube.com/watch?v=lkG4UNpEYBU",1]],"p-tengu":[["https://i.ytimg.com/vi/BMhbB3sUgv4/hqdefault.jpg","YouTube 影片截圖：小樽天狗山 官方宣傳影片","https://www.youtube.com/watch?v=BMhbB3sUgv4",1],["https://i.ytimg.com/vi/AtVBniZ6z10/hqdefault.jpg","YouTube 影片截圖：小樽天狗山ロープウェイ 山頂から見た小樽の景色","https://www.youtube.com/watch?v=AtVBniZ6z10",1]]};
+const OE="this.closest('figure').classList.add('nf');this.remove()";
+const photo=p=>{const L=IMGS[p.id]||[];if(!L.length)return '<p class="pnote">還沒找到確定是這家的照片。</p>';return `<div class="gal">${L.map((x,i)=>`<figure class="gi${x[3]?' yt':''}"><a href="${esc(x[2])}" target="_blank" rel="noopener"><img src="${esc(x[0])}" alt="${esc(p.n)} 照片 ${i+1}" loading="lazy" referrerpolicy="no-referrer" onerror="${OE}"><span class="nfm">照片載入失敗，點這裡看原頁</span></a><figcaption>${esc(x[1])}</figcaption></figure>`).join('')}</div>${L.length>1?'<p class="pnote">左右滑動看更多，點照片打開原本的網頁。</p>':''}`};
+const thumb=p=>{const x=(IMGS[p.id]||[])[0];if(!x)return '';return `<span class="pth"><img src="${esc(x[0])}" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.parentNode.classList.add('ph0');this.remove()"><i>${esc(TN[mi(p).t]||'')}</i><small>${esc(p.n)}</small></span>`};
+const POSTS={"f-kanigen":[["ig","北の大地 かに源別邸 官方 IG","https://www.instagram.com/kitanodaichikanigenbettei/"]],"f-nanda":[["ig","海鮮バイキング 難陀 官方 IG","https://www.instagram.com/nandasapporo/"],["yt","札幌 難陀 NANDA 吃到飽","https://www.youtube.com/watch?v=rBThzMwA-oY"],["yt","北海道札幌螃蟹吃到飽！難陀實測（中文）","https://www.youtube.com/watch?v=H7RkAs4kF0Y"]],"f-harbor":[["ig","ホテルアベスト札幌 官方 IG（The HARBOR 在這間飯店）","https://www.instagram.com/hotel_abest_sapporo/"],["yt","The HARBOR SAPPORO 北海道自助餐","https://www.youtube.com/watch?v=PxcxT9Zp71Q"]],"f-beer":[["ig","北海道ビール園 官方 IG","https://www.instagram.com/hokkaido_beergarden/"],["yt","すすきの北海道ビール園 蟹和成吉思汗吃到飽","https://www.youtube.com/watch?v=68bIxqgkT8E"],["yt","北海道ビール園 三大蟹・成吉思汗吃到飽","https://www.youtube.com/watch?v=BBFNYL-hBGg"]],"g-sapporobeer":[["ig","サッポロビール園 官方 IG","https://www.instagram.com/sapporo_bier_garten/"],["yt","サッポロビール園 羊肉吃到飽","https://www.youtube.com/watch?v=mdXxUTwy2uo"]],"g-daruma":[["yt","札幌すすきの｜ジンギスカンだるま本店","https://www.youtube.com/watch?v=Qbp4gfsiDsM"],["yt","激旨！札幌ジンギスカン「だるま本店」にいってみた","https://www.youtube.com/watch?v=cVK0PYCGVHk"],["ig","【公式】成吉思汗だるま IG","https://www.instagram.com/jingisukan_daruma/"]],"f-ebikani":[["yt","えびかに合戦札幌本店（街ログ）","https://www.youtube.com/watch?v=nkLl2AJymAY"],["yt","えびかに合戦札幌本店 三大蟹吃到飽實吃","https://www.youtube.com/watch?v=64k3Mgxu96Y"]],"f-den":[["yt","ジャパニーズビュッフェダイニング伝 實吃","https://www.youtube.com/watch?v=er3FlL4fcJM"],["yt","伝 Den 三大螃蟹吃到飽（中文）","https://www.youtube.com/watch?v=GEeb6fMIDFE"]],"f-kagayoi":[["ig","耀い 大通BISSE 官方 IG","https://www.instagram.com/kagayoi_bisse/"]],"g-shirokuma":[["yt","札幌ジンギスカン しろくま 札幌本店（GouTube北海道）","https://www.youtube.com/watch?v=fIXzC41EHlE"]],"g-yuhi":[["ig","ジンギスカン ゆうひ 官方 IG","https://www.instagram.com/yuuhi_jingisukan/"],["yt","極み塩熟成ジンギスカン ゆうひ【すすきの】","https://www.youtube.com/watch?v=lZfF445mpHM"]],"g-hige":[["blog","札幌旅行記：ひげのうしでジンギスカン（部落格）","https://ameblo.jp/naisue74/entry-12897544058.html"],["yt","ひげのうし 南5条店（分店，不是本店）實吃","https://www.youtube.com/watch?v=2UUYLyFcX3A"]],"g-yamagoya":[["yt","生ラムジンギスカン 山小屋 すすきの（あお散歩）","https://www.youtube.com/watch?v=xbgG9vjwzOo"],["yt","生ラムジンギスカン 山小屋（GouTube北海道）","https://www.youtube.com/watch?v=NnfPqrhjs_o"]],"g-tettetsu":[["ig","ジンギスカン十鉄本店 IG","https://www.instagram.com/genghiskhan_juttetsu/"],["yt","ススキノ「ジンギスカン十鉄」厚切りラム","https://www.youtube.com/watch?v=WqPVKMWhC6w"],["yt","札幌ススキノグルメ・十鉄","https://www.youtube.com/watch?v=2-TjVRE3n-s"]],"g-matsuo":[["yt","松尾ジンギスカン 札幌（影片沒寫是哪間分店）","https://www.youtube.com/watch?v=hXCuhMXwFaQ"]],"n-tsukemen1":[["ig","TSUKEMEN ICHI すすきの〆つけ麺 官方 IG","https://www.instagram.com/tsukemen_ichi/"]],"n-araton":[["ig","あら焚き豚骨あらとん IG","https://www.instagram.com/araton.ramen/"],["yt","札幌場外市場 あらとんのつけ麺","https://www.youtube.com/watch?v=LtEwrcx-xV0"],["yt","あらとん 本店","https://www.youtube.com/watch?v=RrRQzuo5FP8"]],"n-takahashi":[["yt","麺屋 高橋 つけめん","https://www.youtube.com/watch?v=dSwyIsnPSyQ"]],"n-sumire":[["yt","すみれ 札幌すすきの店（GouTube北海道）","https://www.youtube.com/watch?v=JPT8VAQT3m4"]],"n-saimi":[["yt","札幌 味噌らーめん 麺屋 彩未","https://www.youtube.com/watch?v=lk7Fb72fWjE"],["yt","味噌ラーメンの超人気店「麺屋彩未」実食レポート","https://www.youtube.com/watch?v=iOMTx5yC97g"]],"n-ichigen":[["yt","えびそば一幻 新千歳空港店","https://www.youtube.com/watch?v=pyff2GQhdJM"],["yt","新千歲機場 一幻拉麵（中文）","https://www.youtube.com/watch?v=gPsJWtJfY4g"]],"n-keyaki":[["yt","札幌味噌拉麺専門店 けやき すすきの本店","https://www.youtube.com/watch?v=uZDKhqaSsdI"],["yt","すすきので食べたい味噌ラーメン『けやき』","https://www.youtube.com/watch?v=avYDjC9AqI0"]],"n-darumaken":[["ig","だるま軒 二条市場 IG","https://www.instagram.com/ramen.darumaken/"],["yt","老舗「だるま軒」醤油ラーメン","https://www.youtube.com/watch?v=jvJkFaEqsRE"]],"n-daiou":[["yt","登別地獄谷「ラーメン大王」地獄の10丁目","https://www.youtube.com/watch?v=09W9dNUtgz0"]],"s-nijo":[["yt","並んででも食べたい海鮮丼！札幌 二条市場","https://www.youtube.com/watch?v=S5_oBhEFxos"],["yt","札幌二条市場でお店巡り","https://www.youtube.com/watch?v=WD2dTyq5xu0"]],"s-jogai":[["yt","札幌市中央卸売市場 場外市場 紹介動画","https://www.youtube.com/watch?v=r-m2U_MczQU"],["yt","札幌場外市場 早朝探索","https://www.youtube.com/watch?v=6HhsgtJmOss"]],"s-garaku":[["yt","スープカレーGARAKU 行列店","https://www.youtube.com/watch?v=IeCemF0YyWw"],["yt","札幌 スープカレーGARAKU 和風だし","https://www.youtube.com/watch?v=c-DaWSI4bwM"]],"s-treasure":[["ig","スープカレー TREASURE IG","https://www.instagram.com/soupcurry_treasure/"]],"s-zenan":[["yt","小樽「おたる政寿司 ぜん庵」實吃","https://www.youtube.com/watch?v=9nxBqMk2eHQ"],["yt","おたる政寿司 官方 YouTube 頻道","https://www.youtube.com/channel/UCKrgg3s-F-gL02vigAJOyIA/videos"]],"s-masa":[["yt","おたる政寿司本店 實吃","https://www.youtube.com/watch?v=W2UindhI3v4"],["yt","おたる政寿司 官方 YouTube 頻道","https://www.youtube.com/channel/UCKrgg3s-F-gL02vigAJOyIA/videos"]],"s-sankaku":[["yt","小樽三角市場 滝波食堂の絶品海鮮丼","https://www.youtube.com/watch?v=O0ECoPP-wBI"],["yt","小樽元祖わがまま丼 滝波食堂","https://www.youtube.com/watch?v=Wk2j33x9LvI"]],"s-prativo":[["ig","PRATIVO（プラティーヴォ）官方 IG","https://www.instagram.com/prativo_niseko/"],["yt","ニセコ高橋牧場 プラティーヴォ 午餐自助","https://www.youtube.com/watch?v=E97MdB2Vvl0"]],"s-naruto":[["yt","若鶏時代 なると 本店（グルメ刑事の法則）","https://www.youtube.com/watch?v=ky0260qeMI4"],["yt","小樽名物若鶏半身揚げ「なると本店」密着","https://www.youtube.com/watch?v=Ba8B-4nx5gU"]],"s-suage":[["ig","札幌スープカレー Suage 系列官方 IG","https://www.instagram.com/soupcurry_suage/"],["yt","Soup Curry Suage+（すあげプラス）","https://www.youtube.com/watch?v=LoS17w1xhfg"]],"s-hanamaru":[["yt","根室花まる JRタワーステラプレイス店","https://www.youtube.com/watch?v=AbD668YQXUU"]],"s-takeda":[["yt","三角市場 味処たけだ 海鮮丼と朝定食","https://www.youtube.com/watch?v=EErUgjpzt0Y"],["yt","武田鮮魚店直営 味処たけだ","https://www.youtube.com/watch?v=fpXjdkxq7wc"]],"d-letao":[["yt","小樽洋菓子舗ルタオ 堺町","https://www.youtube.com/watch?v=sGlBFw8oQIM"],["yt","ルタオ本店限定 チーズクッキー實吃","https://www.youtube.com/watch?v=AV6fQyIU6WU"]],"d-kitakaro":[["yt","歴史と文化薫るカフェ 北菓楼札幌本館","https://www.youtube.com/watch?v=Moz4ZYFwXMk"],["yt","百年古蹟圖書館 北菓樓札幌本館（中文）","https://www.youtube.com/watch?v=aEa12wzTcUo"]],"d-rokkatei":[["yt","六花亭 札幌本店へ行ってみた","https://www.youtube.com/watch?v=gaaJN-LqMF8"],["yt","六花亭 札幌本店カフェ 限定マルセイアイスサンド","https://www.youtube.com/watch?v=NrlKgbrYb6w"]],"p-tv":[["ig","さっぽろテレビ塔 官方 IG","https://www.instagram.com/tv.tower/"],["yt","札幌冬さんぽ テレビ塔からの眺め＆大通公園散策","https://www.youtube.com/watch?v=2YiTKhT7Wyw"]],"p-moiwa":[["ig","札幌もいわ山ロープウェイ 官方 IG","https://www.instagram.com/mt_moiwa_ropeway/"]],"p-shiroi":[["ig","白い恋人パーク 官方 IG","https://www.instagram.com/shiroikoibitopark/"]],"p-jingu":[["ig","北海道神宮 官方 IG","https://www.instagram.com/hokkaidojingu/"]],"p-nobori":[["yt","冬の北海道への旅 登別温泉＆登別地獄谷","https://www.youtube.com/watch?v=5l2dn9Q6lQ0"],["yt","登別地獄谷｜大湯沼｜天然足湯（中文）","https://www.youtube.com/watch?v=QmhklopTthU"]],"p-bear":[["yt","のぼりべつクマ牧場 官方 YouTube 頻道","https://www.youtube.com/channel/UC_HX0GRMyc2Q8fjnjnVUwTw"],["yt","【のぼりべつクマ牧場 公式】おやつアピールランキング","https://www.youtube.com/watch?v=q5ltAcPCeCY"]],"p-showa":[["yt","【4K前面展望】有珠山ロープウェイ 昭和新山～有珠山頂","https://www.youtube.com/watch?v=vxS8bn_0fpU"],["yt","洞爺湖・昭和新山・有珠山ロープウェイに行ってみた","https://www.youtube.com/watch?v=H44IL5lK-NA"]],"p-tengu":[["yt","小樽天狗山 官方宣傳影片","https://www.youtube.com/watch?v=BMhbB3sUgv4"],["yt","小樽天狗山ロープウェイ 山頂から見た小樽の景色","https://www.youtube.com/watch?v=AtVBniZ6z10"]],"p-orgel":[["yt","小樽オルゴール堂 本館 蒸気からくり時計","https://www.youtube.com/watch?v=BvPFoVJpics"],["yt","『小樽オルゴール堂』本館の魅力","https://www.youtube.com/watch?v=8-ugs2Rx1_k"]],"p-kitaichi":[["yt","小樽 北一硝子 三号館《洋のフロア》","https://www.youtube.com/watch?v=hPZB_JKLckI"],["yt","一度は行きたいこんなカフェ 小樽・北一ホール","https://www.youtube.com/watch?v=lkG4UNpEYBU"]],"p-cruise":[["yt","秋景色の洞爺湖を航行する遊覧船「エスポアール」","https://www.youtube.com/watch?v=-ufcEGWwP1M"],["yt","洞爺湖 遊覧船で中島散策","https://www.youtube.com/watch?v=odbPmJScn1s"]],"p-silo":[["yt","【洞爺湖 サイロ展望台】道内屈指の展望台","https://www.youtube.com/watch?v=zjDCawWuaXs"],["yt","【北海道旅遊】洞爺湖展望台。サイロ展望台（中文）","https://www.youtube.com/watch?v=I3UswT5nMUs"]],"p-odori":[["yt","札幌冬さんぽ テレビ塔からの眺め＆大通公園散策","https://www.youtube.com/watch?v=2YiTKhT7Wyw"]],"p-toya":[["yt","冬の洞爺湖へ日帰りひとり旅","https://www.youtube.com/watch?v=pWpR7PBGoHk"],["yt","在北海道洞爺湖散步和泡溫泉的一天（中文）","https://www.youtube.com/watch?v=C4jtoLAgV20"]],"p-canal":[["yt","冬の小樽運河 ノスタルジックな雪景色（4K）","https://www.youtube.com/watch?v=mEGAl5YVCzU"],["yt","冬の小樽運河 夜散歩","https://www.youtube.com/watch?v=OazGWagE8n8"]],"p-sakai":[["yt","堺町通り商店街ウォーク【4K】","https://www.youtube.com/watch?v=KfeF3zS0UzM"],["yt","小樽堺町通り 食べ歩きやお土産","https://www.youtube.com/watch?v=7LVXEK6UnTo"]],"p-clock":[["ig","札幌市時計台 官方 IG","https://www.instagram.com/tokeidai738/"],["yt","札幌市時計台（旧札幌農学校演武場）","https://www.youtube.com/watch?v=GJzM51Gk4O4"]],"p-beermuseum":[["yt","サッポロビール博物館（街ログ）","https://www.youtube.com/watch?v=9MezO_fuFBg"],["yt","札幌啤酒博物館（中文）","https://www.youtube.com/watch?v=cuF743rORoM"]],"p-tanuki":[["ig","狸小路商店街 官方 IG","https://www.instagram.com/tanukikoji_syotengai/"],["yt","狸小路商店街 土產店、拉麵店、扭蛋店（中文）","https://www.youtube.com/watch?v=cA3DGL2Bu_o"]],"p-teine":[["ig","サッポロテイネ 官方 IG","https://www.instagram.com/sapporo_teine_official/"],["yt","TEINE CHANNEL サッポロテイネ官方 YouTube 頻道","https://www.youtube.com/channel/UChZDuq3oYWnvT4SzmazYdVA"]],"p-jozan":[["yt","定山渓の巡り方 温泉街をぶらり散歩","https://www.youtube.com/watch?v=s5xHS3OdX2Y"],["yt","冬の定山渓温泉・豊平峡温泉 ドライブ","https://www.youtube.com/watch?v=QNOaRZ-o4kw"]],"p-nakayama":[["yt","道の駅望洋中山 中山峠名物あげいも","https://www.youtube.com/watch?v=IdELMgtP7_c"]]};
+const KN={ig:'Instagram',yt:'YouTube',blog:'部落格'};
+const ytid=u=>{const m=/watch\?v=([\w-]{11})/.exec(u);return m?m[1]:null};
+const embeds=p=>{const v=(POSTS[p.id]||[]).filter(l=>l[0]==='yt'&&ytid(l[2])).slice(0,2);return v.length?`<h3>影片</h3>${v.map(l=>`<div class="yt"><iframe src="https://www.youtube-nocookie.com/embed/${ytid(l[2])}" title="${esc(l[1])}" loading="lazy" allow="encrypted-media; picture-in-picture; fullscreen" referrerpolicy="strict-origin-when-cross-origin"></iframe><small>${esc(l[1])}</small></div>`).join('')}`:''};
+const posts=p=>{const L=POSTS[p.id]||[];return `<h3>網友貼文、影片</h3>`+(L.length?`<p class="pnote">IG 目前只找到店家帳號頁，點了另開 IG。每一則我都對過店名，是分店或連鎖帳號的有寫在標題。</p><div class="media posts">${L.map(l=>`<a href="${esc(l[2])}" target="_blank" rel="noopener"><small>${KN[l[0]]}</small><b>${esc(l[1])}</b><span>${esc(l[2].replace(/^https:\/\/(www\.)?/,'').slice(0,40))}</span></a>`).join('')}</div>`:`<p class="pnote">還沒找到確定是這家的貼文或影片，可以先用下面的 YouTube 搜尋看看。</p>`)};
+const media=p=>{const q=encodeURIComponent(p.q),food=p.id[0]!=='p';const L=[
+['照片','Google 圖片','https://www.google.com/search?tbm=isch&q='+q,'大家拍的照片'],
+['影片','YouTube','https://www.youtube.com/results?search_query='+q,'相關影片、開箱'],
+TB[p.id]?['評價','Tabelog 店家頁','https://tabelog.com/hokkaido/'+TB[p.id]+'/','評分、菜單、食記']:['地圖','Google 地圖',map(p.q),'位置、評論、街景']];
+return `<h3>照片、影片、網址</h3><div class="media">${L.map(l=>`<a href="${esc(l[2])}" target="_blank" rel="noopener"><small>${l[0]}</small><b>${l[1]}</b><span>${l[3]}</span></a>`).join('')}${TB[p.id]?`<a href="${esc(map(p.q))}" target="_blank" rel="noopener"><small>地圖</small><b>Google 地圖</b><span>位置、評論、街景</span></a>`:''}${p.url?`<a href="${esc(p.url)}" target="_blank" rel="noopener"><small>官網</small><b>官方網站</b><span>${esc(p.url.replace(/^https?:\/\//,'').slice(0,46))}</span></a>`:''}</div>`};
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let store={};try{store=JSON.parse(localStorage.getItem('hk27pub')||'{}')||{}}catch(e){store={}}
+const save=()=>{try{localStorage.setItem('hk27pub',JSON.stringify(store))}catch(e){}};
+const days=[{d:'3/26',w:'五'},{d:'3/27',w:'六'},{d:'3/28',w:'日'},{d:'3/29',w:'一'},{d:'3/30',w:'二'},{d:'3/31',w:'三'},{d:'4/1',w:'四'},{d:'4/2',w:'五'}];
+const food=[
+{id:'f-kanigen',cat:'crab',n:'北の大地 かに源 別邸',jp:'すすきの・南5条西2丁目',s:'Day 1 晚餐',o:1,day:0,
+intro:'すすきの的螃蟹專門店，吃到飽套餐有鱈場蟹、松葉蟹、毛蟹三種。離地鐵豐水すすきの站約 1 分鐘，第一天剛到札幌、不想走遠時最方便。',
+facts:[['蟹種','鱈場・松葉・毛蟹'],['地點','豐水すすきの站旁']],
+tips:['套餐分好幾級，鱈場蟹是否吃到飽依方案不同，訂位時看清楚','建議網路先訂'],q:'北の大地 かに源 別邸 札幌',url:'https://ha8f700.gorp.jp/',src:'tabiiro 2026/09'},
+{id:'f-ebikani',cat:'crab',n:'えびかに合戦 札幌本店',jp:'すすきの・南4条西5丁目 F-45ビル 12F',s:'Day 3 晚餐',o:1,day:2,
+intro:'老牌螃蟹吃到飽，90 分鐘吃毛蟹、松葉蟹腳、鱈場蟹腳，還有其他海鮮料理。在大樓 12 樓。',
+facts:[['價格','約 ¥10,000–10,500/人'],['時間','90 分鐘'],['營業','16:00–22:30'],['人數','2 人起']],
+tips:['鱈場蟹腳依進貨可能換成油蟹或刺蟹','加飲料喝到飽約 +¥1,430','年末年初休'],q:'えびかに合戦 札幌本店',url:'http://www.ebikani.co.jp/',src:'mapple 2025/07、moula 2025/02'},
+{id:'f-crabhouse',cat:'crab',n:'CRAB HOUSE HOKKAIDO',jp:'札幌站附近・北3条西2丁目 2F',s:'Day 7 晚餐',o:1,day:6,
+intro:'三大蟹（鱈場、松葉、毛蟹）鐵板燒吃到飽，自己在桌上烤。離札幌站近，還車後最後一晚吃剛好。',
+facts:[['吃到飽','¥11,000 含喝到飽'],['只吃松葉蟹','¥8,000']],
+tips:['價格是ぐるなび上寫的，訂位時再確認','中午也能吃，可以改成午餐場'],q:'CRAB HOUSE HOKKAIDO 札幌',url:'',src:'dawnsapporo、tabiiro 2026；價格、時間依ぐるなび（2026/12 查）'},
+{id:'f-den',cat:'crab',n:'伝 DEN',jp:'すすきの・南5条西5丁目 アジール札幌 3F',s:'Day 3 晚餐',o:1,day:2,
+intro:'中文遊記評價很高的鱈場蟹吃到飽，70 分鐘內鱈場、松葉、毛蟹都能吃，價格在同類裡偏便宜。',
+facts:[['價格','約 ¥7,700/人'],['時間','70 分鐘'],['營業','17:00–21:00'],['蟹種','鱈場・松葉・毛蟹']],
+tips:['遲到 15 分鐘以上可能被當成沒到，時間到也不會延長','有中文介面的平台可以訂'],q:'伝 DEN かに 札幌 すすきの',url:'',src:'ts-gourmet 2026/10、trvlogue 2026/10'},
+{id:'f-nanda',cat:'crab',n:'海鮮バイキング 難陀',jp:'すすきの・南5条西2丁目 サイバーシティビル B2F',s:'Day 3、Day 7 晚餐',o:1,day:2,
+intro:'海鮮自助餐，毛蟹、鱈場蟹、松葉蟹吃到飽，含軟性飲料喝到飽。豐水すすきの站 4 號出口步行約 1 分。',
+facts:[['70 分','¥8,500'],['90 分','¥9,980'],['電話訂位','14:00–21:00'],['電話','011-532-7887']],
+tips:['只有 2 人用餐每人加收 ¥2,500 桌費；3 人不用','剩食每人罰 ¥3,000','不接受一個人'],q:'海鮮バイキング 難陀 札幌',url:'https://g-nanda.com/price/',src:'官網'},
+{id:'f-harbor',cat:'crab',n:'The HARBOR SAPPORO',jp:'大通・南2条西6丁目 ホテルアベスト札幌 B1F',s:'Day 7 晚餐',o:1,day:6,
+intro:'飯店地下的螃蟹海鮮自助餐，蟹塔每天輪流供應紅松葉、毛蟹、鱈場、花咲蟹其中約 3 種。大通站步行 3 分，電話有中文服務。',
+facts:[['90 分','¥9,900'],['住這間飯店','¥7,700'],['最後入場','20:30']],
+tips:['鱈場蟹是輪流供應，不保證當天有','前一天以前取消免費，當天取消收 50%','電話 011-805-0001，24 小時、有中文'],q:'The HARBOR SAPPORO ホテルアベスト札幌',url:'https://hotelabest-sapporo.com/harbor/index.html',src:'官網（2026/12 查）'},
+{id:'f-beer',cat:'crab',n:'北海道ビール園',jp:'すすきの・南3条西3丁目 G Dining 9F',s:'Day 7 晚餐',o:1,day:6,
+intro:'鱈場、松葉、毛蟹三大蟹吃到飽，時間最長，可以慢慢吃。營業到午夜，適合晚一點的場次。',
+facts:[['價格','約 ¥11,000/人'],['時間','120 分鐘'],['營業','17:00–24:00'],['假日','16:00 開']],
+tips:['時間最充裕的一間'],q:'北海道ビール園 すすきの G Dining',url:'',src:'ts-gourmet 2026/10'},
+{id:'f-kagayoi',cat:'crab',n:'耀い 大通BISSE店',jp:'大通・大通西3丁目 大通BISSE 3F',s:'',day:-1,
+intro:'比較高級的螃蟹吃到飽，三種蟹，環境安靜，就在大通公園旁。',
+facts:[['預算','約 ¥12,000–15,000'],['時間','100 分（高級方案 120 分）'],['午餐','11:30–14:30'],['晚餐','17:30–22:30']],
+tips:['中午有營業，想把蟹吃到飽排在午餐可以選這間'],q:'耀い 大通BISSE',url:'',src:'ts-gourmet 2026/10'},
+{id:'f-oneviking',cat:'crab',n:'ONE VIKING すすきの',jp:'すすきの・南5条西2丁目 サイバーシティビル 2F',s:'',day:-1,
+intro:'自助餐加購螃蟹方案，有鱈場、松葉、毛蟹、花咲蟹四種，種類最多。',
+facts:[['預算','約 ¥10,000'],['營業','17:00–22:00']],
+tips:['螃蟹是加價方案，訂位時選含蟹的'],q:'ONE VIKING すすきの',url:'https://susukino-depart.com/',src:'ts-gourmet 2026/10'},
+{id:'f-shabujin',cat:'crab',n:'しゃぶ仁 すすきの店',jp:'すすきの・南4条西2丁目 3F',s:'',day:-1,
+intro:'螃蟹涮涮鍋吃到飽，想換個吃法時可以考慮，有中午場。',
+facts:[['預算','約 ¥8,000–10,000'],['午餐','11:30–15:00'],['晚餐','17:00–23:00']],
+tips:['鱈場蟹要選加價的高級方案'],q:'しゃぶ仁 すすきの',url:'',src:'ts-gourmet 2026/10'},
+
+{id:'g-daruma',cat:'grill',n:'成吉思汗 だるま 本店',jp:'すすきの・南5条西4丁目 クリスタルビル 1F',s:'Day 2 晚餐',o:1,day:1,
+intro:'1954 年開業的成吉思汗烤羊肉代表店，吃新鮮羊肉，最後用茶泡飯收尾。すすきの一帶有好幾家分店。',
+facts:[['價格','成吉思汗 約 ¥1,280'],['風格','新鮮羊肉、鐵鍋'],['本店','營業到 23:00']],
+tips:['不接受訂位，週末可能排超過 2 小時，早點去','本店排太久可以去附近分店，有的開到清晨 5 點'],q:'成吉思汗だるま 本店',url:'',src:'johnny88、4travel 2026/02'},
+{id:'g-shirokuma',cat:'grill',n:'札幌成吉思汗 しろくま 札幌本店',jp:'すすきの・南6条西3丁目 ジョイフル札幌 1F',s:'Day 2 晚餐',o:1,day:1,
+intro:'拿過米其林必比登推薦，用北海道產和進口新鮮羊肉，肉質高級。座位不多，想吃這間要先打電話訂。',
+facts:[['預算','約 ¥6,000–10,000/人'],['週六','17:00–23:00'],['週一～三','18:00–翌1:00'],['訂位','只接電話 011-552-4690']],
+tips:['店家說海外客爽約太多，訂位席有限，只能打電話訂','當天取消每人收 ¥5,000','人多時用餐 90 分鐘'],q:'札幌成吉思汗 しろくま 札幌本店',url:'',src:'Tabelog 店家資訊（2026/12 查）'},
+{id:'g-hige',cat:'grill',n:'ひげのうし 本店',jp:'すすきの・南3条西5丁目',s:'',day:-1,
+intro:'鹽味和醬汁羊肉都有，羊舌也很有名，營業到半夜。',
+facts:[['營業','17:00–翌1:00'],['日・假日','到 24:00']],
+tips:['年末年初休'],q:'ジンギスカン ひげのうし 本店',url:'',src:'johnny88、4travel 2026/02'},
+{id:'g-yamagoya',cat:'grill',n:'生ラムジンギスカン 山小屋',jp:'すすきの・南4条西4丁目 1F',s:'',day:-1,
+intro:'新鮮小羊肉，還有鹿肉，番茄免費吃。吧台座位，空間小。',
+facts:[['價格','生羊肉 ¥990/份']],
+tips:['位子少，建議電話訂位'],q:'生ラムジンギスカン 山小屋 すすきの',url:'',src:'johnny88；時間、公休依 Tabelog（2026/12 查）'},
+{id:'g-yuhi',cat:'grill',n:'ジンギスカン ゆうひ すすきの店',jp:'すすきの・南4条西2丁目 10F',s:'',day:-1,
+intro:'用鹽熟成的羊肩里肌，在 10 樓。有 120 分鐘套餐。',
+facts:[['套餐','120 分 ¥5,500'],['營業','17:00–24:00'],['週末','另有 13:00–15:00']],
+tips:[],q:'ジンギスカン ゆうひ すすきの',url:'',src:'johnny88'},
+{id:'g-tettetsu',cat:'grill',n:'ジンギスカン 十鉄',jp:'すすきの・南7条西5丁目 2F',s:'',day:-1,
+intro:'約 2 公分厚切新鮮羊肉，用炭火烤，口感扎實。',
+facts:[['價格','生羊肉 ¥980；比較組 ¥1,800'],['營業','17:00–24:00'],['公休','無']],
+tips:[],q:'ジンギスカン十鉄',url:'',src:'johnny88'},
+{id:'g-matsuo',cat:'grill',n:'松尾ジンギスカン 札幌駅前店',jp:'札幌站・北3条西4丁目 日本生命札幌ビル B1F',s:'',day:-1,
+intro:'先醃過的羊肉，不用沾醬，最後用肉汁煮烏龍麵。有 90 分鐘吃到飽，中午也有開。',
+facts:[['吃到飽','90 分 ¥7,500'],['營業','11:00–15:00、16:30–22:30']],
+tips:['地下街可以直接走到，下雪天方便'],q:'松尾ジンギスカン 札幌駅前店',url:'',src:'johnny88'},
+{id:'g-sapporobeer',cat:'grill',n:'サッポロビール園',jp:'東区・JR 札幌站搭巴士一站',s:'',day:-1,
+intro:'紅磚建築裡吃成吉思汗吃到飽，配工廠直送啤酒。旁邊的札幌啤酒博物館現在要收費（自由參觀 ¥1,000）。',
+facts:[['形式','羊肩肉吃到飽'],['交通','JR 札幌站搭巴士']],
+tips:['吃到飽價格這次沒查到，訂位時看官網'],q:'サッポロビール園',url:'',src:'johnny88'},
+
+{id:'n-tsukemen1',cat:'noodle',n:'つけ麺 一',jp:'すすきの・南5条西4丁目',s:'Day 3 宵夜',day:2,
+intro:'招牌鮭魚山藥昆布水沾麵，清爽又有層次，開到半夜，適合吃完蟹再來。',
+facts:[['價格','約 ¥1,100'],['營業','19:00–翌2:00']],tips:[],q:'つけ麺一 すすきの',url:'',src:'trvlogue 2026/11'},
+{id:'n-araton',cat:'noodle',n:'あらとん本店',jp:'札幌場外市場',s:'Day 7 午餐',day:6,
+intro:'魚介豚骨沾麵名店，在場外市場裡，逛完市場直接吃。',
+facts:[['營業','到約 16:00，賣完就收']],tips:['越早去越好'],q:'あらとん 本店 札幌 場外市場',url:'',src:'2026 網誌'},
+{id:'n-takahashi',cat:'noodle',n:'麺屋 高橋',jp:'豊平区月寒東',s:'',day:-1,
+intro:'市區外圍的人氣沾麵，開車那幾天順路可去。',
+facts:[['營業','10:30–16:30'],['公休','週三']],tips:[],q:'麺屋高橋 月寒',url:'',src:'johnny88 2026/11'},
+{id:'n-sumire',cat:'noodle',n:'すみれ すすきの店',jp:'すすきの',s:'',day:-1,
+intro:'札幌味噌拉麵代表，濃厚帶豬油層。',facts:[['營業','傍晚到深夜']],tips:[],q:'すみれ すすきの店',url:'',src:'johnny88 2026/11'},
+{id:'n-saimi',cat:'noodle',n:'麺屋 彩未',jp:'豊平区美園',s:'',day:-1,
+intro:'味噌拉麵排隊名店。',facts:[],tips:['常排隊'],q:'麺屋 彩未 札幌',url:'',src:'johnny88 2026/11'},
+{id:'n-ichigen',cat:'noodle',n:'えびそば 一幻',jp:'本店南7条，新千歲機場也有分店',s:'Day 8 機場',day:7,
+intro:'濃厚鮮蝦湯頭拉麵，回程在機場吃剛好。',facts:[],tips:['機場分店排隊時間要算進去'],q:'えびそば一幻 新千歳空港',url:'',src:'johnny88 2026/11'},
+{id:'n-keyaki',cat:'noodle',n:'けやき すすきの本店',jp:'すすきの',s:'',day:-1,intro:'味噌拉麵老字號。',facts:[],tips:[],q:'けやき すすきの本店',url:'',src:'johnny88 2026/11'},
+{id:'n-darumaken',cat:'noodle',n:'元祖 だるま軒',jp:'二條市場內',s:'',day:-1,intro:'老派醬油拉麵，逛二條市場時順便。',facts:[],tips:[],q:'だるま軒 二条市場',url:'',src:'johnny88 2026/11'},
+
+{id:'s-nijo',cat:'sea',n:'二條市場',jp:'大通公園附近',s:'Day 2 早餐',day:1,intro:'市場裡吃海鮮丼當早餐，也能看帝王蟹。',facts:[],tips:[],q:'二条市場 札幌',url:'',src:''},
+{id:'s-jogai',cat:'sea',n:'札幌場外市場',jp:'中央卸売市場旁',s:'Day 7 午餐',day:6,intro:'海鮮丼和乾貨伴手禮，あらとん沾麵也在這裡。',facts:[],tips:['市場店家多半中午前後最熱鬧'],q:'札幌場外市場',url:'',src:''},
+{id:'n-daiou',cat:'noodle',n:'味の大王 登別温泉店',jp:'登別溫泉街',s:'Day 5 午餐',day:4,intro:'登別名物「地獄拉麵」，清湯加辣，可以選辣度。逛完地獄谷順路吃，晚上有自助，午餐吃一碗剛好。',facts:[['價格','地獄拉麵 ¥1,000'],['營業','11:30–15:00'],['公休','不定休']],tips:['辣度從「地獄 0 丁目」起跳，每加一級 +¥50'],q:'味の大王 登別温泉店',url:'',src:'rurubu'},
+{id:'s-garaku',cat:'sea',n:'スープカレー GARAKU 札幌本店',jp:'南3条東2丁目（已搬家）',s:'Day 4 晚餐',day:3,intro:'札幌湯咖哩名店之一，冬天吃很暖。本店已經搬家，別照舊地址去狸小路找。',facts:[['新地址','中央区南3条東2丁目6-1 プレサント南3東2 B1F'],['距離','二條市場東邊一點，從狸小路走得到']],tips:['常排隊','Tabelog 上的舊店頁都標「已移轉」，以官網地址為準'],q:'スープカレーGARAKU 札幌本店 南3条東2丁目',url:'http://www.s-garaku.com/',src:'GARAKU 官網（地址）、Tabelog 舊店頁的移轉公告'},
+{id:'s-zenan',cat:'sea',n:'おたる政寿司 ぜん庵',jp:'小樽・色内1-2-1，運河旁',s:'Day 6 午餐或晚餐',o:1,day:5,intro:'小樽老字號政寿司的分店，離運河很近。3/31 是週三，政寿司本店週三公休，所以壽司排這間。',facts:[['公休','週四（週三有開）'],['午餐訂位','11:00–13:00 各時段，90 分'],['晚餐訂位','17:00 或 19:00，120 分']],tips:['店家 TableCheck 訂位頁只開這些時段','本店週三公休，別訂錯'],q:'おたる政寿司 ぜん庵',url:'',src:'店家 TableCheck 訂位頁、Hot Pepper（2026/12 查）'},
+{id:'s-sankaku',cat:'sea',n:'三角市場 滝波食堂',jp:'JR 小樽站旁 三角市場內',s:'Day 6 午餐',o:1,day:5,intro:'小樽站旁的市場食堂，自己選料的海鮮丼。中午走 C 路線直接到小樽時吃這間。',facts:[['營業','7:00–17:00'],['公休','只有元旦']],tips:['人多時發號碼牌，17:00 前到也可能吃不到'],q:'北のどんぶり屋 滝波食堂',url:'',src:'icotto'},
+{id:'s-prativo',cat:'sea',n:'ニセコ高橋牧場 PRATIVO',jp:'二世谷・ニセコ町曽我888-1',s:'Day 6 午餐',o:1,day:5,intro:'牧場餐廳，大窗戶正對羊蹄山，午餐有蔬菜自助。隔壁ミルク工房的霜淇淋和起司塔也有名。走 A 路線時吃這間。',facts:[['午餐','11:00–16:00'],['公休','無（週一～三沒有晚餐）'],['電話','0136-55-8852']],tips:['羊蹄山要天氣好才看得到','冬季午餐時間沒寫，出發前查'],q:'ニセコ高橋牧場 PRATIVO',url:'',src:'rurubu'},
+{id:'s-naruto',cat:'sea',n:'若鶏時代なると 本店',jp:'小樽・稲穂3丁目',s:'Day 6 晚餐',o:1,day:5,intro:'小樽人的家鄉味，只用鹽和胡椒炸的半隻雞，外皮脆。離小樽站很近，吃完去開車回札幌剛好。',facts:[['營業','11:00–21:00'],['公休','只有元旦']],tips:['20:30 最後點餐'],q:'若鶏時代なると 本店',url:'',src:'Tabelog（2026/12 查）'},
+{id:'s-treasure',cat:'sea',n:'スープカレー TREASURE',jp:'南2条西1丁目 アスカビル 1F',s:'',day:-1,
+intro:'狸小路東邊的湯咖哩店。另一份行程把它列為 Day 1 晚餐的湯咖哩首選。',
+facts:[],tips:['湯賣完就提早收'],q:'スープカレー TREASURE 札幌',url:'',src:'Tabelog（2026/12 查）'},
+{id:'s-suage',cat:'sea',n:'スープカレー スアゲ2',jp:'すすきの・南4条西5丁目 アイビル2 4F',s:'',day:-1,
+intro:'すすきの的湯咖哩，離飯店近。另一份行程寫「Suage+（南 4 西 5）」，Tabelog 上這個地址的店名是スアゲ2。',
+facts:[],tips:['週四公休，平日只有晚上開'],q:'スープカレー スアゲ2 札幌',url:'',src:'Tabelog（2026/12 查）'},
+{id:'s-hanamaru',cat:'sea',n:'根室花まる JRタワーステラプレイス店',jp:'札幌站 ステラプレイス センター 6F',s:'',day:-1,
+intro:'北海道很紅的迴轉壽司，在札幌站樓上的商場，價錢平實，逛街或等車時順路吃。',
+facts:[],tips:['正餐時間通常要等位，早點去'],q:'根室花まる JRタワーステラプレイス店',url:'',src:'Tabelog（2026/12 查）'},
+{id:'s-masa',cat:'sea',n:'おたる政寿司 本店',jp:'小樽・花園1-1-1（壽司屋通）',s:'',day:-1,
+intro:'小樽壽司老店。3/31 是週三本店公休，所以行程排的是分店ぜん庵；放在這裡讓你們知道有這間。',
+facts:[],tips:['週三公休，跟我們在小樽那天撞到'],q:'おたる政寿司 本店',url:'',src:'Tabelog（2026/12 查）'},
+{id:'s-takeda',cat:'sea',n:'市場食堂 味処たけだ',jp:'JR 小樽站旁 三角市場內',s:'',day:-1,
+intro:'三角市場裡另一間海鮮丼食堂，跟滝波食堂在同一個市場，哪邊人少就吃哪邊。',
+facts:[],tips:['Tabelog 店家寫 ¥1,000–1,999，評論平均 ¥3,000–3,999，看你點什麼'],q:'市場食堂 味処たけだ 小樽',url:'',src:'Tabelog（2026/12 查）'},
+{id:'d-letao',cat:'sea',n:'ルタオ 本店',jp:'小樽・堺町7-16（堺町通底端）',s:'',day:-1,
+intro:'小樽代表甜點店，招牌是雙層起司蛋糕，店裡有咖啡座。逛堺町通時順路。',
+facts:[],tips:['營業時間依季節變動'],q:'小樽洋菓子舗ルタオ 本店',url:'',src:'北海道觀光機構 visit-hokkaido（2026/12 查）'},
+{id:'d-kitakaro',cat:'sea',n:'北菓楼 札幌本館',jp:'北1条西5丁目，大通公園北邊',s:'',day:-1,
+intro:'北海道甜點名店，本館有咖啡座可以坐下來吃，泡芙和年輪蛋糕很多人買。',
+facts:[],tips:['咖啡座週二休，商店照常開'],q:'北菓楼 札幌本館',url:'',src:'北海道觀光機構 visit-hokkaido（2026/12 查）'},
+{id:'d-rokkatei',cat:'sea',n:'六花亭 札幌本店',jp:'北4条西6丁目，札幌站南邊',s:'',day:-1,
+intro:'葡萄奶油夾心餅乾的六花亭，本店樓上有喫茶室，可以吃店內限定的甜點。',
+facts:[],tips:['喫茶室週三休','營業時間依季節變動'],q:'六花亭 札幌本店',url:'',src:'GLTJP（2026/12 查）'}
+];
+const sights=[
+{id:'p-odori',cat:'sap',n:'大通公園',jp:'市中心',s:'Day 2 上午',day:1,intro:'札幌的中軸，冬末可能還有積雪。時計台在北邊，走幾分鐘就到。',facts:[],tips:[],q:'大通公園 札幌',url:'',src:''},
+{id:'p-tv',cat:'sap',n:'さっぽろテレビ塔',jp:'大通公園東端',s:'Day 1 傍晚',day:0,intro:'展望台看大通公園全景，從飯店走得到，第一天傍晚去。',facts:[],tips:[],q:'さっぽろテレビ塔',url:'',src:''},
+{id:'p-tanuki',cat:'sap',n:'狸小路商店街',jp:'すすきの北側',s:'Day 2 下午',day:1,intro:'有屋頂的商店街，藥妝、伴手禮，下雪也好逛。',facts:[],tips:[],q:'狸小路商店街',url:'',src:''},
+{id:'p-moiwa',cat:'sap',n:'藻岩山纜車',jp:'市區西南',s:'Day 2 傍晚',day:1,intro:'傍晚上山看札幌夜景。',facts:[['整修停駛','2026 年 4/1–4/23']],tips:['天氣不好看不到夜景，可以改 3/28 或 3/29','2027 年整修日出發前再查'],q:'藻岩山ロープウェイ',url:'',src:''},
+{id:'p-jingu',cat:'sap',n:'北海道神宮',jp:'圓山公園旁',s:'Day 3 上午',day:2,intro:'雪中的神社。',facts:[],tips:[],q:'北海道神宮',url:'',src:''},
+{id:'p-shiroi',cat:'sap',n:'白い恋人パーク',jp:'宮の沢',s:'Day 3 下午',day:2,intro:'白色戀人工廠與甜點，地鐵東西線宮の沢站。',facts:[['營業','10:00–18:00'],['付費區','大人 ¥1,200，16:30 最後入場']],tips:['付費區 2026/7 改裝重開，票價跟著調整'],q:'白い恋人パーク',url:'',src:'札幌觀光官網（2025/5、2026/8 公告）'},
+{id:'p-teine',cat:'sap',n:'サッポロテイネ',jp:'手稻',s:'Day 4 候選',o:1,day:3,intro:'離市區近的滑雪場，3 月底通常還能滑。',facts:[],tips:['雪況出發前查'],q:'サッポロテイネ',url:'',src:''},
+{id:'p-jozan',cat:'sap',n:'定山溪溫泉',jp:'南區',s:'Day 4 候選',o:1,day:3,intro:'溫泉街，可泡日歸湯。',facts:[],tips:[],q:'定山渓温泉',url:'',src:''},
+{id:'p-nakayama',cat:'road',n:'中山峠',jp:'國道 230 號',s:'',day:-1,intro:'山頂休息站的揚げいも（炸馬鈴薯）是名物。現在 3/30 改走高速經登別，這裡沒排進去；想走山路才會經過。',facts:[],tips:['冬天山路容易結冰，天候不好別走'],q:'道の駅 望羊中山',url:'',src:''},
+{id:'p-nobori',cat:'road',n:'登別地獄谷',jp:'登別溫泉街旁',s:'Day 5 中午',day:4,intro:'火山噴氣孔和沸騰的泥池，走木棧道約 1 小時，免費。',facts:[['停留','約 60–75 分']],tips:['冬天大湯沼方向的步道和停車場可能封閉','地上結冰，穿防滑鞋'],q:'登別地獄谷',url:'',src:'visit-hokkaido'},
+{id:'p-showa',cat:'road',n:'昭和新山、有珠山纜車',jp:'洞爺湖溫泉旁',s:'Day 6 上午（B 路線）',o:1,day:5,intro:'1940 年代長出來的火山；纜車上山看洞爺湖。',facts:[],tips:['冬天會停駛檢修，3 月底算冬季還是夏季沒寫，出發前查'],q:'有珠山ロープウェイ',url:'',src:'北海道觀光機構 visit-hokkaido（2026/12 查）'},
+{id:'p-toya',cat:'road',n:'洞爺湖',jp:'湖畔溫泉街',s:'Day 5',day:4,intro:'湖景和中島，湖畔溫泉街散步就看得到。',facts:[],tips:['遊覽船冬季班次要再查'],q:'洞爺湖温泉',url:'',src:''},
+{id:'p-canal',cat:'otaru',n:'小樽運河',jp:'市中心',s:'Day 6 傍晚',day:5,intro:'傍晚點燈最美。',facts:[],tips:['藍色燈飾「青の運河」只到 1/31，3 月底只有倉庫群夜景'],q:'小樽運河',url:'',src:''},
+{id:'p-sakai',cat:'otaru',n:'堺町通り',jp:'運河南側',s:'Day 6 下午',day:5,intro:'LeTAO、北一硝子、小樽オルゴール堂都在這條街上。',facts:[],tips:[],q:'堺町通り 小樽',url:'',src:''},
+{id:'p-clock',cat:'sap',n:'札幌市時計台',jp:'大通公園北邊',s:'Day 2 上午',day:1,intro:'札幌的地標鐘樓，裡面是小型展覽館，從大通公園走過去幾分鐘。',facts:[],tips:[],q:'札幌市時計台',url:'',src:'札幌觀光官網（2026/12 查）'},
+{id:'p-beermuseum',cat:'sap',n:'サッポロビール博物館',jp:'東區・紅磚建築',s:'',day:-1,intro:'紅磚建築裡的啤酒博物館，可以自由參觀或跟導覽試喝，旁邊就是サッポロビール園（成吉思汗吃到飽）。',facts:[],tips:['開車的人試飲只能喝無酒精','導覽週一休'],q:'サッポロビール博物館',url:'',src:'札幌觀光官網（2026/12 查）'},
+{id:'p-bear',cat:'road',n:'のぼりべつクマ牧場',jp:'登別溫泉街，搭纜車上山',s:'',day:-1,intro:'搭纜車上山看棕熊。登別地獄谷旁邊，時間夠可以順便去。',facts:[],tips:['強風時纜車停駛就不能上去'],q:'のぼりべつクマ牧場',url:'',src:'gutabi（2026/12 查）'},
+{id:'p-cruise',cat:'road',n:'洞爺湖汽船 遊覽船',jp:'洞爺湖溫泉街碼頭',s:'',day:-1,intro:'繞洞爺湖的遊覽船，冬天一小時一班。',facts:[],tips:['船票價格網頁沒寫，出發前看官網'],q:'洞爺湖汽船',url:'',src:'北海道觀光機構 visit-hokkaido（2026/12 查）'},
+{id:'p-silo',cat:'road',n:'サイロ展望台',jp:'洞爺湖北岸高處，國道 230 號旁',s:'',day:-1,intro:'洞爺湖北岸的觀景台加土產店，湖和中島一眼看到，開車進出洞爺湖時順路停。',facts:[],tips:[],q:'サイロ展望台 洞爺湖',url:'',src:'北海道觀光機構 visit-hokkaido（2026/12 查）'},
+{id:'p-orgel',cat:'otaru',n:'小樽オルゴール堂 本館',jp:'小樽・堺町通底端',s:'',day:-1,intro:'整棟都是音樂盒的老建築，門口有蒸汽鐘，免費入場。',facts:[],tips:[],q:'小樽オルゴール堂 本館',url:'',src:'北海道觀光機構 visit-hokkaido（2026/12 查）'},
+{id:'p-kitaichi',cat:'otaru',n:'北一硝子 三号館',jp:'小樽・堺町7-26',s:'',day:-1,intro:'小樽玻璃名店，倉庫改建，裡面的北一ホール點滿油燈，可以坐下來喝咖啡。',facts:[],tips:['北一ホール的營業細節要看官網'],q:'北一硝子 三号館',url:'',src:'北海道觀光機構 visit-hokkaido、rurubu（2026/12 查）'},
+{id:'p-tengu',cat:'otaru',n:'小樽天狗山ロープウェイ',jp:'小樽市區南邊',s:'',day:-1,intro:'搭纜車上天狗山看小樽市區和港口夜景。',facts:[],tips:['每年 3 月下旬到 4 月中旬檢修停駛，3/31 很可能搭不到，出發前看官網'],q:'小樽天狗山ロープウェイ',url:'',src:'北海道觀光機構 visit-hokkaido（2026/12 查）'}
+];
+const AREAS=[['sap','札幌'],['otaru','小樽'],['nobori','登別'],['toya','洞爺湖'],['other','其他（機場、二世谷、山路）']];
+const TYPES=[['crab','螃蟹吃到飽','f'],['grill','成吉思汗・烤肉','f'],['sushi','壽司・生魚片','f'],['don','海鮮丼・市場','f'],['ramen','拉麵・沾麵','f'],['curry','湯咖哩','f'],['sweets','甜點・咖啡','f'],['meal','其他美食','f'],['view','景觀・夜景','s'],['nature','自然・火山・湖','s'],['onsen','溫泉','s'],['shop','街道・購物','s'],['culture','神社・博物館','s'],['play','滑雪・動物','s']];
+const AD={sap:[0,1,2,3,6,7],nobori:[4],toya:[4,5],otaru:[5],other:[]};
+/* a 地區、t 類型、y 每人約多少日圓（排序用，null＝不知道）、p 價錢、h 營業、c 公休、cd 公休星期（0＝日）、w 特別提醒、v 資料來源 */
+const M={
+'f-kanigen':{a:'sap',t:'crab',y:8000,p:'¥8,000–9,999（Tabelog 晚餐預算）',h:'17:00–23:00',c:'年末年始',v:'Tabelog 2026/06 更新'},
+'f-ebikani':{a:'sap',t:'crab',y:10000,p:'約 ¥10,000–10,500（90 分）',h:'16:00–22:30',c:'年末年始',v:'mapple 2025/07（Tabelog 這次打不開）'},
+'f-crabhouse':{a:'sap',t:'crab',y:11000,p:'三大蟹＋牛肉涮涮鍋吃到飽、含喝到飽 ¥11,000；只有松葉蟹 ¥8,000',h:'11:30–15:00、17:00–22:00',c:'年末年始',v:'ぐるなび 2026/12 查'},
+'f-den':{a:'sap',t:'crab',y:7700,p:'約 ¥7,700（70 分）',h:'17:00–21:00',c:'不定休',v:'Tabelog（時間）、ts-gourmet 2026/10（價格）'},
+'f-nanda':{a:'sap',t:'crab',y:8500,p:'70 分 ¥8,500／90 分 ¥9,980',h:'11:00–16:00、16:00–22:00',c:'年末年始',v:'官網（價格）、Tabelog（時間）'},
+'f-harbor':{a:'sap',t:'crab',y:9900,p:'90 分 ¥9,900（住這間飯店的人 ¥7,700）',h:'17:00–21:00（20:30 最後入場）',c:'官網沒寫',v:'官網 2026/12 查'},
+'f-beer':{a:'sap',t:'crab',y:11000,p:'約 ¥11,000（120 分）',h:'17:00–24:00（假日 16:00 開）',c:'待確認',v:'ts-gourmet 2026/10'},
+'f-kagayoi':{a:'sap',t:'crab',y:12000,p:'約 ¥12,000–15,000',h:'11:30–14:30、17:30–22:30',c:'待確認',v:'ts-gourmet 2026/10'},
+'f-oneviking':{a:'sap',t:'crab',y:10000,p:'約 ¥10,000（含蟹方案）',h:'17:00–22:00',c:'待確認',v:'ts-gourmet 2026/10'},
+'f-shabujin':{a:'sap',t:'crab',y:8000,p:'約 ¥8,000–10,000',h:'11:30–15:00、17:00–23:00',c:'待確認',v:'ts-gourmet 2026/10'},
+'g-daruma':{a:'sap',t:'grill',y:4000,p:'¥4,000–4,999（Tabelog 晚餐預算）',h:'17:00–翌5:00',c:'沒有固定公休',v:'Tabelog 2025/12 更新'},
+'g-shirokuma':{a:'sap',t:'grill',y:6000,p:'¥6,000–7,999（Tabelog 晚餐預算）',h:'週一～三 18:00–翌1:00；週四五到 1:30；週六 17:00–23:00；週日 17:00–22:00',c:'不定休',v:'Tabelog 2026/12'},
+'g-hige':{a:'sap',t:'grill',y:null,p:'待確認',h:'17:00–翌1:00（日・假日到 24:00）',c:'年末年始',v:'johnny88、4travel 2026/02（Tabelog 這次打不開）'},
+'g-yamagoya':{a:'sap',t:'grill',y:3000,p:'¥3,000–3,999（Tabelog）',h:'11:30–14:30、16:00–24:00',c:'年末年始',v:'Tabelog'},
+'g-yuhi':{a:'sap',t:'grill',y:4000,p:'¥4,000–4,999（Tabelog 晚餐預算）；120 分套餐 ¥5,500',h:'17:00–24:00；週末假日 13:00 起也開',c:'無',v:'Tabelog'},
+'g-tettetsu':{a:'sap',t:'grill',y:null,p:'生羊肉一份 ¥980，每人總價待確認',h:'17:00–24:00',c:'無',v:'johnny88（Tabelog 這次打不開）'},
+'g-matsuo':{a:'sap',t:'grill',y:4000,p:'¥4,000–4,999（晚餐）；90 分吃到飽 ¥7,500',h:'11:00–15:00、16:30–22:30',c:'12/31–1/2',v:'Tabelog 2026/12'},
+'g-sapporobeer':{a:'sap',t:'grill',y:null,p:'吃到飽，價格待確認',h:'11:30–21:00',c:'12/31',v:'ぐるなび'},
+'n-tsukemen1':{a:'sap',t:'ramen',y:1000,p:'¥1,000–1,999',h:'19:00–翌2:00',c:'無休（偶爾不定休）',v:'Tabelog 2026/09 更新'},
+'n-araton':{a:'sap',t:'ramen',y:1000,p:'¥1,000–1,999',h:'10:30 起，賣完就收（約 15:00）',c:'不定休',v:'Tabelog'},
+'n-takahashi':{a:'sap',t:'ramen',y:null,p:'待確認',h:'10:30–16:30',c:'週三',cd:[3],v:'johnny88 2026/11'},
+'n-sumire':{a:'sap',t:'ramen',y:1000,p:'¥1,000–1,999',h:'17:30–翌0:30',c:'沒寫',v:'Tabelog'},
+'n-saimi':{a:'sap',t:'ramen',y:1000,p:'¥1,000 以內～¥1,999',h:'中午 10:45–15:15；週五六另有 17:00–19:30',c:'週一，另每月兩次不定休',cd:[1],v:'Tabelog'},
+'n-ichigen':{a:'other',t:'ramen',y:990,p:'鮮蝦鹽味、鮮蝦味噌各 ¥990',h:'9:00–21:00（20:30 最後點餐）',c:'沒寫',v:'新千歲機場官網 2026/12'},
+'n-keyaki':{a:'sap',t:'ramen',y:1000,p:'¥1,000–1,999',h:'10:30–翌3:00（日・假日到 2:00）',c:'沒寫',v:'Tabelog'},
+'n-darumaken':{a:'sap',t:'ramen',y:900,p:'¥999 以內',h:'7:00–14:00',c:'週四',cd:[4],v:'Tabelog 2026/09'},
+'n-daiou':{a:'nobori',t:'ramen',y:1000,p:'地獄拉麵 ¥1,000',h:'11:30–15:00',c:'不定休',v:'rurubu（Tabelog 這次打不開）'},
+'s-nijo':{a:'sap',t:'don',y:null,p:'看店家',h:'商店約 7:00–17:00；食堂約 7:00–21:00',c:'無休（各店不同）',v:'札幌觀光官網'},
+'s-jogai':{a:'sap',t:'don',y:null,p:'看店家',h:'6:00–17:00（食堂 7:00 起）',c:'無休（各店不同）',v:'札幌觀光官網'},
+'s-garaku':{a:'sap',t:'curry',y:1480,p:'雞腿蔬菜 ¥1,480；最便宜 ¥1,310',h:'11:30–15:30、17:00–21:00',c:'不定休，湯賣完就收',v:'GARAKU 官網 2026/12'},
+'s-zenan':{a:'otaru',t:'sushi',y:5000,p:'晚餐 ¥5,000–5,999；午餐 ¥3,000–3,999（Tabelog）',h:'11:00–15:00、17:00–21:00',c:'週四',cd:[4],v:'Tabelog'},
+'s-sankaku':{a:'otaru',t:'don',y:3000,p:'¥3,000–3,999（Tabelog）',h:'7:00–17:00',c:'只有元旦',v:'Tabelog'},
+'s-prativo':{a:'other',t:'meal',y:null,p:'待確認（Tabelog 店家寫 ¥6,000–7,999，評論平均 ¥1,000–1,999）',h:'11:00–16:00（15:00 最後點餐）',c:'無',v:'Tabelog'},
+'s-naruto':{a:'otaru',t:'meal',y:1000,p:'¥1,000–1,999（評論平均）',h:'11:00–21:00（20:30 最後點餐）',c:'只有元旦',v:'Tabelog'},
+'s-treasure':{a:'sap',t:'curry',y:1000,p:'¥1,000–1,999',h:'11:30–15:30、17:00–21:00',c:'不定休',v:'Tabelog 2026/12'},
+'s-suage':{a:'sap',t:'curry',y:1000,p:'¥1,000–1,999',h:'週一二三五 17:00–21:00；週六日 11:00–14:30、17:30–23:00',c:'週四',cd:[4],v:'Tabelog 2026/12'},
+'s-hanamaru':{a:'sap',t:'sushi',y:1000,p:'¥1,000–1,999（Tabelog）',h:'11:00–22:00',c:'跟著商場',v:'Tabelog 2026/12'},
+'s-masa':{a:'otaru',t:'sushi',y:5000,p:'晚餐 ¥5,000–5,999；午餐 ¥3,000–3,999（Tabelog）',h:'11:00–15:00、17:00–21:00',c:'週三',cd:[3],v:'Tabelog 2026/12'},
+'s-takeda':{a:'otaru',t:'don',y:1000,p:'¥1,000–1,999（店家）；評論平均 ¥3,000–3,999',h:'7:00–16:00',c:'只有元旦',v:'Tabelog 2026/12'},
+'d-letao':{a:'otaru',t:'sweets',y:null,p:'待確認',h:'9:00–18:00（咖啡 17:30 最後點餐）',c:'無休',v:'visit-hokkaido 2026/12'},
+'d-kitakaro':{a:'sap',t:'sweets',y:null,p:'待確認',h:'商店 10:00–18:00；咖啡 11:00–16:00',c:'商店 1/1；咖啡週二',v:'visit-hokkaido 2026/12'},
+'d-rokkatei':{a:'sap',t:'sweets',y:null,p:'待確認',h:'商店 10:00–17:30；喫茶室 10:30–16:30',c:'喫茶室週三',v:'GLTJP 2026/12'},
+'p-odori':{a:'sap',t:'view',y:0,p:'免費',h:'全天開放',c:'—',v:''},
+'p-clock':{a:'sap',t:'culture',y:350,p:'¥350',h:'8:45–17:10（17:00 最後入館）',c:'1/1–1/3',v:'札幌觀光官網 2026/12'},
+'p-tv':{a:'sap',t:'view',y:1200,p:'展望台 ¥1,200',h:'9:00–22:00（21:50 最後入場）',c:'設備檢查日休',v:'Walker+、visit-hokkaido 2026/12'},
+'p-tanuki':{a:'sap',t:'shop',y:0,p:'免費逛',h:'看店家',c:'—',v:''},
+'p-moiwa':{a:'sap',t:'view',y:2100,p:'纜車＋迷你纜車來回 ¥2,100',h:'12～3 月 11:00–22:00（上山最後 21:30）',c:'每年 4 月整修（2026 年是 4/1–4/23）',w:'4/1 之後可能整修停駛，要看夜景排 3/26–3/29',v:'gutabi、札幌觀光官網'},
+'p-jingu':{a:'sap',t:'culture',y:0,p:'免費',h:'3 月 7:00–17:00；4 月 6:00–17:00',c:'無',v:'visit-hokkaido'},
+'p-shiroi':{a:'sap',t:'culture',y:1200,p:'付費區 ¥1,200',h:'10:00–18:00（付費區 16:30 最後入場）',c:'待確認',v:'札幌觀光官網'},
+'p-beermuseum':{a:'sap',t:'culture',y:1000,p:'自由參觀 ¥1,000；導覽加試喝 ¥2,000',h:'11:00 開，17:30 最後入館',c:'12/31、1/1；導覽週一休',v:'札幌觀光官網 2026/12'},
+'p-teine':{a:'sap',t:'play',y:8800,p:'大人一日券 ¥8,800（線上、旺季價）',h:'9:00–16:00；夜間滑雪到 20:00',c:'雪季到 2027/5/5',v:'weathernews 2026/12'},
+'p-jozan':{a:'sap',t:'onsen',y:1180,p:'湯の花 定山渓殿 日歸 ¥1,180',h:'湯の花：10:00–21:00',c:'無',v:'Walker+ 2026/12'},
+'p-nakayama':{a:'other',t:'view',y:0,p:'免費（休息站）',h:'待確認',c:'待確認',v:''},
+'p-nobori':{a:'nobori',t:'nature',y:0,p:'免費',h:'自由散步，點燈到 21:30',c:'—',v:'GLTJP、visit-hokkaido'},
+'p-bear':{a:'nobori',t:'play',y:3200,p:'¥3,200（含纜車）',h:'冬季 9:30–16:30',c:'強風或檢修時休',v:'gutabi 2026/12'},
+'p-showa':{a:'toya',t:'nature',y:2000,p:'有珠山纜車來回 ¥2,000',h:'夏季 8:15–17:45；冬季時間待確認',c:'冬季檢修停駛，日期待確認',v:'Walker+、visit-hokkaido'},
+'p-toya':{a:'toya',t:'nature',y:0,p:'免費',h:'—',c:'—',v:''},
+'p-cruise':{a:'toya',t:'nature',y:null,p:'待確認（看官網）',h:'冬季（11/1–4 月初）9:00–16:00，一小時一班',c:'—',v:'visit-hokkaido 2026/12'},
+'p-silo':{a:'toya',t:'view',y:0,p:'免費',h:'11～4 月 8:30–17:00',c:'無休',v:'visit-hokkaido 2026/12'},
+'p-canal':{a:'otaru',t:'view',y:0,p:'免費',h:'全天',c:'—',v:''},
+'p-sakai':{a:'otaru',t:'shop',y:0,p:'免費逛',h:'店家多 9:00–18:00',c:'—',v:''},
+'p-orgel':{a:'otaru',t:'shop',y:0,p:'免費入場',h:'9:00–18:00',c:'無休',v:'visit-hokkaido 2026/12'},
+'p-kitaichi':{a:'otaru',t:'shop',y:0,p:'免費入場',h:'9:00–18:00（北一ホール 9:00–17:30）',c:'無休',v:'visit-hokkaido、rurubu 2026/12'},
+'p-tengu':{a:'otaru',t:'view',y:null,p:'待確認（看官網）',h:'9:00–21:00',c:'每年 3 月下旬～4 月中旬檢修停駛',w:'3/31 很可能停駛檢修',v:'visit-hokkaido 2026/12'}
+};
+const DEC=[
+{k:'d1',day:0,h:'3/26（五）晚餐',o:[['f-kanigen','螃蟹 かに源'],['s-treasure','湯咖哩 TREASURE'],['s-suage','湯咖哩 スアゲ2']]},
+{k:'d2',day:1,h:'3/27（六）晚餐',o:[['g-daruma','だるま（排隊）'],['g-shirokuma','しろくま（電話訂）']]},
+{k:'d3',day:2,h:'3/28（日）晚餐：螃蟹吃到飽',o:[['f-den','伝 DEN'],['f-nanda','難陀'],['f-ebikani','えびかに合戦']]},
+{k:'d4',day:3,h:'3/29（一）自由日',o:[['p-teine','滑雪 テイネ'],['p-jozan','定山溪泡湯'],['city','市區慢逛']]},
+{k:'d6',day:5,h:'3/31（三）中午',o:[['s-prativo','A 高橋牧場'],['s-zenan','B 有珠山＋ぜん庵'],['s-sankaku','C 三角市場']]},
+{k:'d7',day:6,h:'4/1（四）晚餐：螃蟹吃到飽',o:[['f-crabhouse','CRAB HOUSE'],['f-harbor','The HARBOR'],['f-beer','北海道ビール園'],['f-nanda','難陀']]}
+];
+
+store.fav=store.fav||{};store.dec=store.dec||{};
+store.pk=Object.assign({g:'food',a:'all',t:'all',s:'cheap',f:'all'},store.pk||{});
+let pkQ='';
+const AN=Object.fromEntries(AREAS),TN=Object.fromEntries(TYPES.map(t=>[t[0],t[1]]));
+const ALL=()=>[...food,...sights];
+const mi=p=>M[p.id]||{a:'other',t:p.id[0]==='p'?'view':'meal',y:null,p:'待確認',h:'待確認',c:'待確認',v:''};
+const dl=i=>`${days[i].d}（${days[i].w}）`;
+const warn=p=>{const m=mi(p),out=[];if(m.cd&&m.cd.length){const ds=p.day>=0?[p.day]:AD[m.a]||[];const hit=ds.filter(i=>m.cd.includes((5+i)%7));if(hit.length){out.push(hit.length===ds.length?`${hit.map(dl).join('、')}剛好公休，${p.day>=0?'行程那天':'我們在'+AN[m.a]+'那天'}去不了`:`${hit.map(dl).join('、')}公休，其他天可以`)}}if(m.w)out.push(m.w);return out};
+const chosen=id=>DEC.filter(d=>store.dec[d.k]===id).map(d=>d.h.split('：')[0]);
+const st=p=>p.s?(p.o?'opt':'on'):'pick';
+const sd=t=>String(t).replace(/Day (\d)/g,(m,n)=>days[n-1]?`${days[n-1].d}（${days[n-1].w}）Day ${n}`:m);
+function renderPlaces(){
+const k=store.pk,isF=p=>p.id[0]!=='p';
+const inG=p=>k.g==='all'||(k.g==='food')===isF(p);
+const q=pkQ.trim().toLowerCase();
+const base=ALL().filter(p=>inG(p)&&(!q||(p.n+' '+p.jp+' '+(TN[mi(p).t]||'')+' '+(AN[mi(p).a]||'')).toLowerCase().includes(q))&&(k.f==='all'||(k.f==='fav'&&store.fav[p.id])||(k.f==='on'&&p.s)||(k.f==='pick'&&!p.s)||(k.f==='posts'&&(POSTS[p.id]||[]).length)));
+const tys=TYPES.filter(t=>k.g==='all'||(k.g==='food')===(t[2]==='f'));
+if(k.t!=='all'&&!tys.some(t=>t[0]===k.t))k.t='all';
+const inA=p=>k.a==='all'||mi(p).a===k.a,inT=p=>k.t==='all'||mi(p).t===k.t;
+const btn=(key,v,label,n)=>`<button type="button" data-pk="${key}:${v}" aria-pressed="${k[key]===v}"${n===0?' class="zero"':''}>${label}${n!=null?`<small>${n}</small>`:''}</button>`;
+const row=(lab,html)=>`<div class="pkrow fbar"><span class="pkl">${lab}</span>${html}</div>`;
+$('pkc').innerHTML=
+row('看',btn('g','food','美食')+btn('g','sights','景點')+btn('g','all','全部'))+
+row('地區',btn('a','all','全部',base.filter(inT).length)+AREAS.map(a=>btn('a',a[0],a[0]==='other'?'其他':a[1],base.filter(p=>inT(p)&&mi(p).a===a[0]).length)).join(''))+
+row('類型',btn('t','all','全部',base.filter(inA).length)+tys.map(t=>btn('t',t[0],t[1],base.filter(p=>inA(p)&&mi(p).t===t[0]).length)).join(''))+
+row('排序',btn('s','cheap','便宜→貴')+btn('s','exp','貴→便宜')+btn('s','day','照行程日期'))+
+row('只看',btn('f','all','全部')+btn('f','fav','♥ 想去')+btn('f','on','已在行程')+btn('f','pick','待選')+btn('f','posts','有貼文'));
+const list=base.filter(p=>inA(p)&&inT(p));
+const cmp=(x,y)=>{const a=mi(x).y,b=mi(y).y;
+if(k.s==='day'){const da=x.day>=0?x.day:99,db=y.day>=0?y.day:99;if(da!==db)return da-db}
+if((a==null)!==(b==null))return a==null?1:-1;
+if(a!=null&&a!==b)return k.s==='exp'?b-a:a-b;return x.n.localeCompare(y.n,'ja')};
+list.sort(cmp);
+const unk=list.filter(p=>mi(p).y==null).length;
+$('pkn').textContent=`共 ${list.length} 個`+(k.s==='day'?'，照行程日期排，沒排進行程的放最後':`，${k.s==='exp'?'貴→便宜':'便宜→貴'}`)+(unk?`；${unk} 個不知道價錢，排在${k.s==='day'?'同一天的':''}最後`:'');
+const row2=(l,v)=>`<dt>${l}</dt><dd${/待確認|沒寫/.test(v)?' class="unk"':''}>${esc(v)}</dd>`;
+const card=p=>{const st0=st(p),m=mi(p),w=warn(p),ch=chosen(p.id);
+return `<div class="pl pc ${st0}" role="button" tabindex="0" data-open="${p.id}"><button type="button" class="heart" data-fav="${p.id}" aria-pressed="${!!store.fav[p.id]}" aria-label="我們想去">${store.fav[p.id]?'♥':'♡'}</button>${thumb(p)||`<span class="pth ph0" aria-hidden="true"><i>${esc(TN[m.t]||'')}</i><small>${esc(p.n)}</small></span>`}<span class="badge ${st0}">${st0==='on'?'已排：'+esc(sd(p.s)):st0==='opt'?'候選：'+esc(sd(p.s)):'待選'}</span><b>${esc(p.n)}</b><span class="jp">${esc(p.jp)}</span><span class="tags"><span>${esc(AN[m.a]==null?'':(m.a==='other'?'其他':AN[m.a]))}</span><span>${esc(TN[m.t]||'')}</span></span>${ch.length?`<span class="chosen">✓ 你們選了這間：${esc(ch.join('、'))}</span>`:''}<dl class="pinfo">${row2('價錢',m.p)}${row2('營業',m.h)}${row2('公休',m.c)}</dl>${w.map(x=>`<span class="warn">⚠ ${esc(x)}</span>`).join('')}${m.v?`<span class="srcs">資料：${esc(m.v)}</span>`:''}${(POSTS[p.id]||[]).length?`<span class="pn">${POSTS[p.id].length} 則貼文、影片</span>`:'<span class="pn no">還沒找到貼文</span>'}<span class="more">看介紹、照片</span></div>`};
+const groups=k.a==='all'&&k.s!=='day'?AREAS.map(a=>({h:a[1],items:list.filter(p=>mi(p).a===a[0])})).filter(g=>g.items.length):[{h:'',items:list}];
+$('places').innerHTML=list.length?groups.map(g=>`<div>${g.h?`<div class="gh"><h3>${esc(g.h)}</h3><span class="note">${g.items.length} 個</span></div>`:''}<div class="cards">${g.items.map(card).join('')}</div></div>`).join(''):'<p class="lead">沒有符合的。換個地區、類型，或把「只看」改回全部。</p>';
+}
+function renderDec(){
+$('dec').innerHTML=`<h3>三人要一起決定的</h3><p class="decn">點選你們的決定，會記在這台裝置上，美食景點的卡片也會標出來。另外兩個人的手機看不到這裡的選擇。</p>`+DEC.map(d=>{const c=store.dec[d.k];return `<div class="drow"><div class="dh"><b>${esc(d.h)}</b></div><div class="dopts">${d.o.map(o=>`<button type="button" data-dec="${d.k}:${o[0]}" aria-pressed="${c===o[0]}">${esc(o[1])}</button>`).join('')}${c&&c!=='city'?`<button type="button" class="dinfo" data-open="${c}">看介紹</button>`:''}</div></div>`}).join('');
+}
+let lastFocus=null;
+function openSheet(id){
+const p=[...food,...sights].find(x=>x.id===id);if(!p)return;
+lastFocus=document.activeElement;
+$('sbox').innerHTML=`<button type="button" class="close" data-close aria-label="關閉">×</button>${photo(p)}<span class="badge ${st(p)}">${st(p)==='on'?'已排進行程：'+esc(sd(p.s)):st(p)==='opt'?'行程裡的候選（三人選）：'+esc(sd(p.s)):'待選，還沒排進行程'}</span><h2 id="sh-t">${esc(p.n)}</h2><div class="jp">${esc(p.jp)}</div>${(()=>{const m=mi(p),w=warn(p);return `<div class="facts info"><div><small>價錢</small><b>${esc(m.p)}</b></div><div><small>營業</small><b>${esc(m.h)}</b></div><div><small>公休</small><b>${esc(m.c)}</b></div></div>${w.map(x=>`<p class="warn">⚠ ${esc(x)}</p>`).join('')}`})()}<p>${esc(p.intro)}</p>${p.facts.filter(f=>!/^(營業|公休)$/.test(f[0])).length?`<div class="facts">${p.facts.filter(f=>!/^(營業|公休)$/.test(f[0])).map(f=>`<div><small>${esc(f[0])}</small><b>${esc(f[1])}</b></div>`).join('')}</div>`:''}${p.tips.length?`<h3>小提醒</h3><ul>${p.tips.map(t=>`<li>${esc(t)}</li>`).join('')}</ul>`:''}${embeds(p)}${posts(p)}${media(p)}<div class="btns"><a class="btn" href="${map(p.q)}" target="_blank" rel="noopener">Google 地圖</a>${p.url?`<a class="btn o" href="${esc(p.url)}" target="_blank" rel="noopener">官網</a>`:''}<button type="button" class="btn o" data-fav="${p.id}" aria-pressed="${!!store.fav[p.id]}">${store.fav[p.id]?'♥ 已標想去':'♡ 標記想去'}</button></div><p class="src">${mi(p).v?'價錢、時間來源：'+esc(mi(p).v)+'。':''}${p.src?'介紹來源：'+esc(p.src)+'。':''}價格、營業時間可能變動，出發前再確認。</p>`;
+$('sheet').classList.add('open');
+const c=$('sbox').querySelector('.close');if(c)c.focus();
+}
+function closeSheet(){$('sheet').classList.remove('open');if(lastFocus&&lastFocus.focus)lastFocus.focus()}
+
+renderPlaces();renderDec();
+document.addEventListener('click',e=>{
+const t=e.target;
+const pk=t.closest('[data-pk]');
+if(pk){const [a,b]=pk.dataset.pk.split(':');store.pk[a]=b;if(a==='g')store.pk.t='all';save();renderPlaces();const nb=document.querySelector(`[data-pk="${a}:${b}"]`);if(nb)nb.focus();return}
+const dc=t.closest('[data-dec]');
+if(dc){const [a,b]=dc.dataset.dec.split(':');if(store.dec[a]===b)delete store.dec[a];else store.dec[a]=b;save();renderDec();renderPlaces();const nb=document.querySelector(`[data-dec="${a}:${b}"]`);if(nb)nb.focus();return}
+const fv=t.closest('[data-fav]');
+if(fv){const id=fv.dataset.fav;if(store.fav[id])delete store.fav[id];else store.fav[id]=true;save();renderPlaces();const nf=document.querySelector(`#places [data-fav="${id}"]`);if(nf&&!$('sheet').classList.contains('open'))nf.focus();if($('sheet').classList.contains('open'))openSheet(id);return}
+if(t.closest('[data-close]')||t.id==='sheet'){closeSheet();return}
+const op=t.closest('[data-open]');
+if(op){openSheet(op.dataset.open);return}
+});
+document.addEventListener('keydown',e=>{
+if(e.key==='Escape'&&$('sheet').classList.contains('open')){closeSheet();return}
+const op=e.target.closest&&e.target.closest('[data-open]');
+if(op&&e.target===op&&(e.key==='Enter'||e.key===' ')){e.preventDefault();openSheet(op.dataset.open)}
+});
+$('pkq').addEventListener('input',e=>{pkQ=e.target.value;renderPlaces()});
+}
+</script>
+</body>
+</html>
